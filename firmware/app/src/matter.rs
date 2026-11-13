@@ -19,7 +19,8 @@
 
 use embassy_embedded_hal::adapter::BlockingAsync;
 use embassy_executor::Spawner;
-use embassy_time::{Duration, Timer};
+use embassy_futures::select::{select, Either};
+use embassy_time::{Duration, Instant, Timer};
 use esp_bootloader_esp_idf::partitions::{
     read_partition_table, DataPartitionSubType, PartitionType, PARTITION_TABLE_MAX_LEN,
 };
@@ -47,6 +48,7 @@ use rs_matter_embassy::matter::error::{Error, ErrorCode};
 use rs_matter_embassy::matter::persist::KvBlobStore;
 use rs_matter_embassy::matter::tlv::Nullable;
 use rs_matter_embassy::matter::utils::init::InitMaybeUninit;
+use rs_matter_embassy::matter::utils::storage::pooled::Buffers as _;
 use rs_matter_embassy::matter::with;
 use rs_matter_embassy::persist::SeqMapKvBlobStore;
 use rs_matter_embassy::stack::rand::reseeding_csprng;
@@ -55,10 +57,12 @@ use rs_matter_embassy::wireless::{EmbassyWifi, EmbassyWifiMatterStack};
 use static_cell::StaticCell;
 use stillair_core::config;
 use stillair_core::matter as mapping;
+use stillair_core::matter_watchdog as watchdog;
 use stillair_core::speed::MilliRpm;
-use stillair_core::state::Command;
+use stillair_core::state::{Command, FanState};
+use stillair_core::time::Millis;
 
-use crate::{console, ota};
+use crate::{console, ota, wifi_diag};
 
 /// Statically allocate a `T` without putting it on the program stack on the way there.
 ///
@@ -498,19 +502,67 @@ pub async fn run(
 
     // Apple requests ScanNetworks during commissioning. The pinned sequential path rejects
     // that with InvalidAction, so keep Wi-Fi and BLE running concurrently.
-    let result = stack
-        .run_coex(
-            EmbassyWifi::new(EspWifiDriver::new(wifi, bt), weak_rand, true, stack),
-            &crypto,
-            (NODE, handler),
-            kv,
-            (),
+    let mut wifi = EmbassyWifi::new(EspWifiDriver::new(wifi, bt), weak_rand, true, stack);
+    let model = (NODE, handler);
+    let mut restarts = watchdog::Restarts::new();
+    loop {
+        let started = now();
+        // Dropping the run tears down the radio drivers, the network stack and its sockets;
+        // the next run recreates them. Fabrics and the supervisor are untouched.
+        match select(
+            stack.run_coex(&mut wifi, &crypto, &model, &kv, ()),
+            watch(stack),
         )
-        .await;
+        .await
+        {
+            Either::First(result) => log::error!("Matter stack exited: {result:?}"),
+            Either::Second(wedge) => log::error!("Matter stack wedged: {}", wedge.as_str()),
+        }
 
-    // Only reachable if the stack gives up. Say so loudly: the fan keeps running on its last
-    // local speed (the network-loss row), but nothing will control it until a reboot.
-    log::error!("Matter stack exited: {result:?}");
+        let (state, on) = console::latest()
+            .map(|telemetry| (telemetry.state, telemetry.on))
+            .unwrap_or((FanState::SafeBoot, false));
+        let context = watchdog::Context {
+            run_ms: now().since(started),
+            state,
+            on,
+            update_active: ota::update_active(),
+        };
+        match restarts.after_stop(context) {
+            watchdog::Recovery::Restart { delay_ms } => {
+                log::warn!("restarting the Matter stack in {} s", delay_ms / 1_000);
+                Timer::after(Duration::from_millis(delay_ms)).await;
+            }
+            watchdog::Recovery::Reboot => {
+                log::error!("Matter did not recover; resetting");
+                ota::reset_when_safe().await;
+            }
+        }
+    }
+}
+
+/// Resolves once the running stack needs restarting; see `stillair_core::matter_watchdog`.
+async fn watch(stack: &EmbassyWifiMatterStack<'_, BUMP_SIZE, ()>) -> watchdog::Wedge {
+    let mut watch = watchdog::Watch::new(now());
+    loop {
+        Timer::after(Duration::from_millis(watchdog::SAMPLE_MS)).await;
+        // Taking and immediately releasing a buffer is what the mDNS responder does on every
+        // packet; there is no await while it is held.
+        let matter = stack.matter();
+        let sample = watchdog::Sample {
+            tx_free: matter.transport_tx_buffer().get_immediate().is_some(),
+            rx_free: matter.transport_rx_buffer().get_immediate().is_some(),
+            wifi_connected: wifi_diag::snapshot().connected,
+            commissioned: stack.is_commissioned(),
+        };
+        if let Some(wedge) = watch.observe(now(), sample) {
+            return wedge;
+        }
+    }
+}
+
+fn now() -> Millis {
+    Millis(Instant::now().as_millis())
 }
 
 /// The BLOB store, in the first NVS partition of the on-board flash.

@@ -1,6 +1,6 @@
 # State
 
-Last updated: **2026-09-30** (owner project status and procurement reconciliation, America/Vancouver).
+Last updated: **2026-11-13** (Matter No Response wedge and watchdog, America/Vancouver).
 
 ## Now
 
@@ -37,6 +37,10 @@ Last updated: **2026-09-30** (owner project status and procurement reconciliatio
   KiCad-authoritative. The PCB-03 fixture is an initial handoff with declared downstream cleanup
   and routing work, not a fabrication-ready replacement. See [pcb-workflow.md](pcb-workflow.md).
 
+- **2026-11-13 "No Response": Matter stack wedged while the IP stack stayed up.** Firmware now
+  restarts the Matter stack in place (fan keeps its speed) and resets on panic; built, not yet
+  flashed. The live fan still needs a power cycle or reflash to recover. See
+  [controls.md](controls.md#matter-stack-watchdog-2026-11-13-hardware-verification-pending) and `CTL-18`.
 - **OTA via esp-lan-ota is integrated but unverified on hardware.** The rollback bootloader is
   vendored; each board needs one USB migration flash. The post-flash enrollment window uses the
   public test passcode (per-device passcode recommended). See

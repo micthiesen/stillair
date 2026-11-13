@@ -273,7 +273,7 @@ fn stand_down() -> bool {
 }
 
 /// Stops the fan, waits (bounded) for a reset-safe state, then resets.
-async fn reset_when_safe() -> ! {
+pub async fn reset_when_safe() -> ! {
     UPDATE_ACTIVE.store(true, Ordering::Release);
     let deadline = Instant::now() + Duration::from_secs(policy::QUIESCE_TIMEOUT_SECS);
     while !stand_down() {

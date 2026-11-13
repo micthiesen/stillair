@@ -14,6 +14,7 @@
 pub mod config;
 pub mod console;
 pub mod matter;
+pub mod matter_watchdog;
 pub mod mcf8316;
 pub mod mcf_config;
 pub mod ota;

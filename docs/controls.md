@@ -617,6 +617,54 @@ fabrics; enrollment line and `esp-ota enroll`; `esp-ota push` stops a running fa
 confirms; `esp-ota status` reports `rollback supported`; a deliberately non-confirming build
 rolls back; Home control works after each step.
 
+### Matter stack watchdog (2026-11-13, hardware verification pending)
+
+**Observed failure.** On 2026-11-13, after a day with Wi-Fi blips, Home showed the fan as
+"No Response". From the Mac, the fan at `10.10.1.21` still answered ARP and IPv6 neighbor
+solicitation, and sent ICMP port-unreachable for closed UDP ports 5541 on both IPv4 and IPv6, so
+Wi-Fi association, embassy-net and smoltcp were alive. UDP 5353 and 5540 returned neither a
+reply nor port-unreachable: the sockets were bound but their tasks never answered. Directed
+mDNS queries timed out, while another Matter device on the same AP answered in about 25 ms.
+Its `_matter._tcp` records had also expired from the LAN, unlike those of eight other devices.
+
+**Mechanism in the pinned stack.** smoltcp 0.13.1 leaves a UDP packet at the head of its socket
+queue while the next hop's ARP/NDP is unresolved, retrying discovery every second without a
+deadline (`dequeue_with` does not dequeue on a dispatch error). rs-matter-embassy gives each UDP
+socket four queue slots and uses only link-local IPv6, so a controller that leaves the network or
+changes its link-local address while a report or retransmission is queued for it blocks that
+socket. The fifth send then waits forever. rs-matter's TX loop holds its single transport TX
+buffer across `netw_send(...).await`, and the built-in mDNS responder needs the same buffer while
+holding the RX buffer. Matter and mDNS therefore both stop while the network runner keeps
+answering ARP, NDP and ICMP. The specific unreachable peer was not captured: no serial console was
+attached and the Mac lacks capture permission. This explains every live observation but remains
+an inference about this incident.
+
+**Recovery.** `stillair_core::matter_watchdog` decides and `app/src/matter.rs` applies:
+
+- Once per second, the app tries the transport TX and RX buffers with rs-matter's non-blocking
+  `get_immediate()` (what the mDNS responder does per packet) and reads Wi-Fi association.
+- A buffer unavailable at every sample for 90 s while associated, or a commissioned device off
+  Wi-Fi for 10 min, cancels `run_coex` and runs it again. Off Wi-Fi, every queued send waits on
+  discovery, so only the 10-minute rule applies. Dropping the run tears down the Wi-Fi and BLE drivers,
+  embassy-net and every socket queue. Fabrics stay in NVS and the supervisor is untouched, so a
+  running fan keeps its speed (the network-loss row). The 10-minute rule covers the pinned
+  connection manager holding its controller lock across an ESP `connect` that may never return.
+- The first restart waits 5 s and later ones 30 s, kept short because the radio is down while
+  waiting. A run that lasted 15 min starts the count over. After more than three shorter runs
+  in a row, the app resets the ESP only if the fan is `IdleOff` with no On intent. It never
+  stops a running fan or clears a fault for this. A wedge during an OTA upload resets through
+  the OTA stand-down instead, because the pinned esp-lan-ota never times out an interrupted
+  upload and would otherwise hold the fan off until a reboot.
+- The stack also restarts, rather than staying down until a reboot, when `run_coex` returns.
+- A panic now resets the ESP (esp-backtrace `custom-halt`) instead of spinning with interrupts
+  masked, which used to leave the fan off the network until power was cut.
+
+Image after this change: 1,986,944 bytes, leaving 44,672 bytes (2.2%) of the OTA slot.
+
+**Hardware verification owed** (testing matrix `CTL-18`): one forced restart on the bench
+must bring back Wi-Fi, BLE, mDNS and Home control without a reboot or a change in fan state. Use
+a temporary test hook, or block the peer that holds a subscription so the queue fills.
+
 ### Fault reporting and bus health (2026-07-27)
 
 - **A decoded status outranks the pins.** `nFAULT` and `ALARM` each say only "something"; the
@@ -679,6 +727,8 @@ simulator pass says nothing about motor constants or physical behavior.
 | Event | Required result |
 |---|---|
 | Matter controller or Wi-Fi unavailable | Continue at the last locally held speed and direction. |
+| Matter stack wedged (transport buffer held 90 s) or commissioned but off Wi-Fi 10 min | Restart only the Matter stack, keeping the fan's speed; after repeated unproductive restarts, reset the ESP only while idle off. See "Matter stack watchdog". |
+| Firmware panic | Print the panic, then reset the ESP (lands in IdleOff like any ESP reboot) instead of halting. |
 | ESP32 hang | TPS3435 pulses WDO low after 1.6 s nominal; U5 clears permission and DRVOFF rises. WDO does not reset the ESP. |
 | MCF lock, overcurrent, or blocked rotor | MCF enters latched Hi-Z; supervisor reports the fault and requires a fresh command. |
 | Analog overspeed or 12 V tach-rail loss | Persistent hardware lock clears without ESP32 or MCF speed participation and requires a power cycle. |

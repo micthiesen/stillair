@@ -614,3 +614,16 @@ async fn hall_task(mut hall: Input<'static>) {
 fn now() -> Millis {
     Millis(Instant::now().as_millis())
 }
+
+/// Called by esp-backtrace after it prints a panic.
+///
+/// Its default spins with interrupts masked, which stops the control loop (the external
+/// watchdog then revokes drive) and leaves the fan off the network until someone cuts power.
+/// A reset reaches the same stopped fan through safe boot, which the hardware already handles,
+/// and brings Matter back. A panicking unconfirmed OTA image also resets into rollback this way.
+#[no_mangle]
+fn custom_halt() -> ! {
+    // The panic text is still leaving the USB FIFO, and it is the only record of the cause.
+    esp_hal::delay::Delay::new().delay_millis(200);
+    esp_hal::system::software_reset()
+}
