@@ -12,26 +12,16 @@ when an operation actually needs the GUI or visual inspection.
 1. Close existing KiCad editor windows. Resolve any save prompt instead of force-quitting.
 2. Open the target `.kicad_pro`, never a `.kicad_sch` or `.kicad_pcb` directly.
 3. In the project manager, open Schematic Editor or PCB Editor from **Tools** or its large button.
-4. Minimize the project-manager window immediately after the editor opens. This leaves the yabai
-   tile to the working editor.
-5. Close any generic or `untitled` editor window that opened outside the project.
-6. Audit the result:
-
-   ```bash
-   python3 pcb/tools/kicad_window_state.py pcb/pcb-01-v2/pcb-01-v2.kicad_pro
-   ```
-
-The audit is read-only and exits nonzero for a visible project manager or a stand-alone editor.
-It reports success when KiCad is fully closed, which is also a valid starting state.
+4. Minimize the project-manager window immediately after the editor opens, so it does not cover
+   the working editor.
+5. Close any generic or `untitled` editor window that opened outside the project, then list the
+   windows and confirm that only the target project's editors remain.
 
 ## Automation method
 
-Use the normal computer-control tool when it can click the visible UI. If it repeatedly returns
-`remoteConnection`, stop retrying that route. On this Mac, the reliable fallback is to run
-`/usr/bin/osascript` or `/opt/homebrew/bin/cliclick` through the Codex app's Node REPL using
-`node:child_process`. This makes macOS attribute Accessibility and Automation access to Codex,
-whose permissions are already approved. Running `osascript` from a terminal attributes the request
-to that terminal and can open a new TCC prompt.
+Use the supported computer-control tool when it can click the visible UI. If it repeatedly fails,
+stop retrying that route and use `osascript` or `cliclick`. macOS attributes their Accessibility
+and Automation access to the app that launched them, so a new permission prompt can appear.
 
 Prefer Accessibility controls over coordinates:
 
@@ -40,8 +30,8 @@ Prefer Accessibility controls over coordinates:
 - save with Command-S;
 - inspect `entire contents` and use role, value, and position to disambiguate controls.
 
-wxWidgets layer trees and list controls may not appear in Accessibility. For those only, query the
-window frame with `yabai`, capture it with `screencapture -x`, inspect the crop, then click the
+wxWidgets layer trees and list controls may not appear in Accessibility. For those only, read the
+window frame through `System Events`, capture it with `screencapture -x`, inspect the crop, then click the
 resolved screen coordinate with `cliclick`. Re-query the dialog after each state change. Do not
 reuse coordinates across a moved or resized window.
 
@@ -77,4 +67,4 @@ field such as maximum error deviation.
 - Reopen Board Setup and confirm the visible values, especially layer count, stackup thickness,
   copper weights, minimums, and default net class.
 - Run source-to-KiCad parity and verify all applied augmentation items.
-- Run the window audit and leave the project manager minimized.
+- List the KiCad windows again and leave the project manager minimized.
