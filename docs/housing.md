@@ -6,8 +6,17 @@ service, retention and moving clearances; they hold for any later redesign too.
 
 ## The design (2026-12-24, CAD only)
 
-**Status: modelled and collision-checked. Nothing is printed, fitted or tested.** Michael asked
-for the design to be decided and shown as something to react to; the look is a proposal.
+**Status, 2026-12-24: designed and checked in CAD only. Nothing is printed, fitted, tested or
+measured.** The look is a proposal for Michael to react to.
+
+- **Fit test: ready, on hold.** Michael answered "Not yet". Do not slice it or send it to the
+  printer until he asks. It is bracket B plus the 30 mm panel slice, in black PETG HF:
+  `cad/housing/out/ENC-100_bracket_B.stl` and `cad/housing/out/ENC-100_fit_test_panel_slice.stl`.
+- **Rebuild both, with every other part and all checks,** from a clean checkout's root:
+  `uv run cad/housing/build.py`
+- **All five measurements are still open:** see "Assumed until measured" below.
+- **Final print material:** latches in Bambu PC FR, everything else in V-0 PETG.
+- **The optional Hall mount's 6 mm gap is unproven;** BR-100 keeps the documented gap.
 
 Source, checks and print files are in [`cad/housing/`](../cad/housing/README.md). Every
 dimension that may need tweaking is in `cad/housing/params.py`; one command rebuilds and

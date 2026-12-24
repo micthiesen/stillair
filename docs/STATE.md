@@ -59,8 +59,10 @@ sound dampening cover, is Michael's remaining-work sequence as of September 30. 
 and historical evidence remain; no new test or commissioning result was recorded here.
 Keep UniFi multicast enhancement enabled.
 
-For the housing: Michael reacts to the look, measures the five items under "Assumed until
-measured" in [housing.md](housing.md), then prints one bracket and the panel slice as a fit test.
+For the housing: the fit test (bracket B and the 30 mm panel slice) is ready but **on hold until
+Michael asks**; do not slice or print it. The five measurements under "Assumed until measured" in
+[housing.md](housing.md) are still open, and the optional Hall mount's 6 mm gap is unproven. Final
+print: latches in PC FR, the rest in V-0 PETG.
 
 The V1 offer-rejection reply is drafted separately; await Michael's send confirmation
 or a further JLCPCB response before recording a change in the complaint's status.
