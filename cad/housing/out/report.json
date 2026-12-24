@@ -1,0 +1,1111 @@
+{
+ "params": {
+  "look": "fluted",
+  "damping_layers": 2,
+  "damping_layer_t": 2.0,
+  "drum_lining_t": 2.0,
+  "hall_gap": 6.0,
+  "hall_gap_min": 5.7,
+  "hall_gap_max": 9.7,
+  "seam_gap": 4.0,
+  "seam_radial": 3.0,
+  "ceiling_gap": 2.5,
+  "magnet_d": 6.35,
+  "magnet_t": 3.18,
+  "vents": false,
+  "drum_ri": 107.4,
+  "wall": 2.0,
+  "flute_depth": 1.6,
+  "flute_count": 72,
+  "taper": 7.0,
+  "drum_top_z": 2.0,
+  "blade_axial": 8.0,
+  "cuff_h": 4.0,
+  "flute_fade": 15.0,
+  "panel_gap": 0.4,
+  "rib_h": 6.0,
+  "lip_h": 2.0,
+  "lift_spare": 0.4,
+  "pad_t": 0.8,
+  "shelf_z": 16.0,
+  "ledge_angle": 29.0,
+  "magnet_skin": 0.8,
+  "magnet_fit": 0.25,
+  "screw_len": 8.0,
+  "washer_t": 0.5,
+  "bracket_floor": 4.6,
+  "notch_w": 14.0,
+  "notch_h": 8.0,
+  "bowl_wall": 2.4,
+  "bowl_bottom_z": 154.0,
+  "bowl_curve_r": 30.0,
+  "blade_clear": 2.5,
+  "bowl_pad_free": 5.0,
+  "bowl_pad": 3.5,
+  "latch_lock": 1.2,
+  "latch_fit": 0.35,
+  "snap_t": 3.0,
+  "snap_bite": 1.6,
+  "controller_r": 86.1,
+  "controller_z1": 35.0,
+  "motor_split_z": 80.2,
+  "shrink_xy": 0.0,
+  "density": 1.27
+ },
+ "checks": {
+  "sweep": [
+   {
+    "a": "bowl",
+    "b": "drum",
+    "gap": 2.87,
+    "at": 8.0,
+    "need": 2.85,
+    "ok": true
+   },
+   {
+    "a": "bowl",
+    "b": "brackets",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "bowl",
+    "b": "Hall mount",
+    "gap": 3.82,
+    "at": 56.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "bowl",
+    "b": "spindle",
+    "gap": 9.6,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "bowl",
+    "b": "catcher and nut",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "bowl",
+    "b": "Hall board",
+    "gap": 3.14,
+    "at": 64.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "bowl",
+    "b": "Hall screws",
+    "gap": 8.13,
+    "at": 64.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "bowl",
+    "b": "cable",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "bowl",
+    "b": "cable clips",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "bowl",
+    "b": "tether",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "bowl",
+    "b": "controller",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "bowl",
+    "b": "motor carrier",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "bowl",
+    "b": "standoff screws",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "bowl",
+    "b": "motor base (damped)",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
+    "b": "drum",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
+    "b": "brackets",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
+    "b": "Hall mount",
+    "gap": 5.52,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
+    "b": "spindle",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
+    "b": "catcher and nut",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
+    "b": "Hall board",
+    "gap": 3.49,
+    "at": 8.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
+    "b": "Hall screws",
+    "gap": 9.76,
+    "at": 112.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
+    "b": "cable",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
+    "b": "cable clips",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
+    "b": "tether",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
+    "b": "controller",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
+    "b": "motor carrier",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
+    "b": "standoff screws",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
+    "b": "motor base (damped)",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "hub and bolts",
+    "b": "drum",
+    "gap": 7.27,
+    "at": 116.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "hub and bolts",
+    "b": "brackets",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "hub and bolts",
+    "b": "Hall mount",
+    "gap": 3.72,
+    "at": 68.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "hub and bolts",
+    "b": "Hall board",
+    "gap": 2.32,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "hub and bolts",
+    "b": "Hall screws",
+    "gap": 8.06,
+    "at": 100.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "hub and bolts",
+    "b": "cable",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "hub and bolts",
+    "b": "cable clips",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "blades",
+    "b": "drum",
+    "gap": 8.51,
+    "at": 52.0,
+    "need": 7.7,
+    "ok": true
+   },
+   {
+    "a": "blades",
+    "b": "brackets",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "blades",
+    "b": "Hall mount",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "blades",
+    "b": "catcher and nut",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "blades",
+    "b": "Hall board",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "blades",
+    "b": "Hall screws",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "blades",
+    "b": "cable",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "blades",
+    "b": "cable clips",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "blades",
+    "b": "motor base (damped)",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "motor shell (damped)",
+    "b": "drum",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "motor shell (damped)",
+    "b": "brackets",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "motor shell (damped)",
+    "b": "Hall mount",
+    "gap": 3.7,
+    "at": 96.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "motor shell (damped)",
+    "b": "Hall board",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "motor shell (damped)",
+    "b": "Hall screws",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "motor shell (damped)",
+    "b": "cable",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "motor shell (damped)",
+    "b": "cable clips",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "motor shell (damped)",
+    "b": "tether",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   }
+  ],
+  "still_pairs": [
+   {
+    "a": "drum",
+    "b": "standoffs",
+    "gap": 24.37,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "drum",
+    "b": "standoff screws",
+    "gap": 24.28,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "drum",
+    "b": "motor carrier",
+    "gap": 17.12,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "drum",
+    "b": "controller",
+    "gap": 8.23,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "drum",
+    "b": "motor base",
+    "gap": 30.0,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "drum",
+    "b": "cable",
+    "gap": 2.0,
+    "need": 0.5,
+    "ok": true
+   },
+   {
+    "a": "drum",
+    "b": "cable clips",
+    "gap": 2.67,
+    "need": 0.8,
+    "ok": true
+   },
+   {
+    "a": "drum",
+    "b": "tether",
+    "gap": 12.81,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "drum",
+    "b": "Hall board",
+    "gap": 19.44,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "brackets",
+    "b": "standoffs",
+    "gap": 14.22,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "brackets",
+    "b": "standoff screws",
+    "gap": 30.0,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "brackets",
+    "b": "motor carrier",
+    "gap": 30.0,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "brackets",
+    "b": "controller",
+    "gap": 4.01,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "brackets",
+    "b": "motor base",
+    "gap": 30.0,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "brackets",
+    "b": "cable",
+    "gap": 0.5,
+    "need": 0.5,
+    "ok": true
+   },
+   {
+    "a": "brackets",
+    "b": "cable clips",
+    "gap": 2.5,
+    "need": 0.8,
+    "ok": true
+   },
+   {
+    "a": "brackets",
+    "b": "tether",
+    "gap": 8.49,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "brackets",
+    "b": "Hall board",
+    "gap": 30.0,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "drum",
+    "b": "ceiling plate",
+    "gap": 2.24,
+    "need": 1.2,
+    "ok": true
+   },
+   {
+    "a": "brackets",
+    "b": "ceiling plate",
+    "gap": 0.0,
+    "need": 0.0,
+    "ok": true,
+    "note": "bolted contact"
+   },
+   {
+    "a": "Hall mount",
+    "b": "motor base",
+    "gap": 3.72,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "panel_A",
+    "b": "its bracket",
+    "gap": 0.42,
+    "need": 0.35,
+    "ok": true,
+    "note": "filled by tape"
+   },
+   {
+    "a": "panel_B",
+    "b": "its bracket",
+    "gap": 0.42,
+    "need": 0.35,
+    "ok": true,
+    "note": "filled by tape"
+   },
+   {
+    "a": "panel_C",
+    "b": "its bracket",
+    "gap": 0.42,
+    "need": 0.35,
+    "ok": true,
+    "note": "filled by tape"
+   },
+   {
+    "a": "panel",
+    "b": "next panel",
+    "gap": 0.4,
+    "need": 0.3,
+    "ok": true
+   }
+  ],
+  "rotor_pairs": [
+   {
+    "a": "bowl",
+    "b": "hub",
+    "gap": 0.2,
+    "need": 0.15,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "a": "bowl",
+    "b": "motor shell",
+    "gap": 1.65,
+    "need": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "a": "bowl",
+    "b": "blade bolts",
+    "gap": 4.55,
+    "need": 0.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "a": "bowl",
+    "b": "blades",
+    "gap": 0.4,
+    "need": 0.3,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "a": "latches",
+    "b": "hub",
+    "gap": 0.0,
+    "need": 0.0,
+    "ok": true,
+    "note": "latch bears here"
+   },
+   {
+    "a": "latches",
+    "b": "motor shell",
+    "gap": 0.6,
+    "need": 0.0,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "a": "latches",
+    "b": "blade bolts",
+    "gap": 1.75,
+    "need": 0.5,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "a": "latches",
+    "b": "blades",
+    "gap": 0.7,
+    "need": 0.3,
+    "ok": true,
+    "note": ""
+   },
+   {
+    "a": "latches",
+    "b": "bowl",
+    "gap": 0.0,
+    "need": 0.0,
+    "ok": true,
+    "note": "cone seat"
+   }
+  ],
+  "panel_path": [
+   {
+    "name": "panel A: lift 2.4, pull out",
+    "steps": 65,
+    "overlap": 0.0,
+    "ok": true,
+    "note": "2.1 mm left to the ceiling"
+   },
+   {
+    "name": "panel B: lift 2.4, pull out",
+    "steps": 65,
+    "overlap": 0.0,
+    "ok": true,
+    "note": "2.1 mm left to the ceiling"
+   },
+   {
+    "name": "panel C: lift 2.4, pull out",
+    "steps": 65,
+    "overlap": 0.0,
+    "ok": true,
+    "note": "2.1 mm left to the ceiling"
+   }
+  ],
+  "panel_retention": [
+   {
+    "name": "panel A blocked: drop 1.5 mm",
+    "overlap": 304.3,
+    "ok": true
+   },
+   {
+    "name": "panel A blocked: pull out 2 mm",
+    "overlap": 49.1,
+    "ok": true
+   },
+   {
+    "name": "panel A blocked: lift 1.0 and pull",
+    "overlap": 13.8,
+    "ok": true
+   },
+   {
+    "name": "panel A blocked: twist 1.5 deg",
+    "overlap": 196.2,
+    "ok": true
+   },
+   {
+    "name": "panel B blocked: drop 1.5 mm",
+    "overlap": 304.3,
+    "ok": true
+   },
+   {
+    "name": "panel B blocked: pull out 2 mm",
+    "overlap": 49.1,
+    "ok": true
+   },
+   {
+    "name": "panel B blocked: lift 1.0 and pull",
+    "overlap": 13.8,
+    "ok": true
+   },
+   {
+    "name": "panel B blocked: twist 1.5 deg",
+    "overlap": 196.2,
+    "ok": true
+   },
+   {
+    "name": "panel C blocked: drop 1.5 mm",
+    "overlap": 304.3,
+    "ok": true
+   },
+   {
+    "name": "panel C blocked: pull out 2 mm",
+    "overlap": 49.1,
+    "ok": true
+   },
+   {
+    "name": "panel C blocked: lift 1.0 and pull",
+    "overlap": 13.8,
+    "ok": true
+   },
+   {
+    "name": "panel C blocked: twist 1.5 deg",
+    "overlap": 196.2,
+    "ok": true
+   }
+  ],
+  "panel_tilt": [
+   {
+    "name": "panel hangs stable, cannot swing off",
+    "ok": true,
+    "volume": 92348.48808806465,
+    "note": "weight acts at r90.1, hooks reach r81.0 to r103.3; swing stops at 10 deg, unhooking needs 13"
+   }
+  ],
+  "bowl_path": [
+   {
+    "name": "bowl: straight up, then 1.4 mm push",
+    "steps": 46,
+    "overlap": 0.0,
+    "ok": true,
+    "note": "2.6 mm to the drum at full push; pads down to 2.1 mm"
+   }
+  ],
+  "latch_path": [
+   {
+    "name": "latch: rise open, quarter turn",
+    "steps": 37,
+    "overlap": 0.0,
+    "ok": true
+   },
+   {
+    "name": "latch: goes in through its keyhole",
+    "overlap": 0.0,
+    "ok": true
+   },
+   {
+    "name": "forgotten open latch misses the Hall board",
+    "overlap": 0,
+    "ok": true,
+    "note": "25.1 mm or more; hangs about 26 mm below the bowl"
+   }
+  ],
+  "bowl_retention": [
+   {
+    "name": "latch_0 alone blocks a 1 mm drop",
+    "overlap": 32.0,
+    "ok": true
+   },
+   {
+    "name": "latch_1 alone blocks a 1 mm drop",
+    "overlap": 32.0,
+    "ok": true
+   },
+   {
+    "name": "latch_2 alone blocks a 1 mm drop",
+    "overlap": 32.0,
+    "ok": true
+   },
+   {
+    "name": "snap fingers block a 2 mm drop, all latches gone",
+    "overlap": 22.7,
+    "ok": true
+   },
+   {
+    "name": "seated latch cannot turn, either way",
+    "overlap": 4.0,
+    "ok": true
+   }
+  ],
+  "hall_range": [
+   {
+    "name": "Hall gap 5.7 mm",
+    "gap": 2.02,
+    "drum": 19.5,
+    "field_mT": 40.0,
+    "ok": true
+   },
+   {
+    "name": "Hall gap 6.0 mm",
+    "gap": 2.32,
+    "drum": 19.4,
+    "field_mT": 36.0,
+    "ok": true
+   },
+   {
+    "name": "Hall gap 9.7 mm",
+    "gap": 3.4,
+    "drum": 19.2,
+    "field_mT": 12.0,
+    "ok": true
+   }
+  ],
+  "handmade_bracket": [
+   {
+    "name": "board on handmade bracket, 1.5 mm gap",
+    "gap": 2.85,
+    "drum": 19.3,
+    "ok": true
+   },
+   {
+    "name": "board on handmade bracket, 2.5 mm gap",
+    "gap": 2.85,
+    "drum": 19.1,
+    "ok": true
+   },
+   {
+    "name": "board on handmade bracket, 4.0 mm gap",
+    "gap": 2.93,
+    "drum": 18.9,
+    "ok": true
+   }
+  ],
+  "magnets": [
+   {
+    "name": "drum magnets to Hall chip",
+    "gap": 86.3,
+    "need": 30.0,
+    "ok": true,
+    "note": "0.092 mT with all 18 magnets the same way up; the chip switches at 0.5 to 6.8"
+   }
+  ],
+  "extents": [
+   {
+    "name": "lowest point of the housing",
+    "gap": 6.0,
+    "need": 5.0,
+    "ok": true,
+    "note": "Z154.0; blades reach Z149.2, doors allow Z160"
+   }
+  ]
+ },
+ "parts": [
+  {
+   "name": "ENC-100_panel_cable",
+   "bbox": [
+    60.1,
+    192.1,
+    108.2
+   ],
+   "cm3": 90.2,
+   "bridged_mm2": 664,
+   "bed_mm2": 822,
+   "ok": true,
+   "qty": 1,
+   "grams_solid": 115
+  },
+  {
+   "name": "ENC-100_panel",
+   "bbox": [
+    60.1,
+    192.1,
+    108.2
+   ],
+   "cm3": 90.9,
+   "bridged_mm2": 664,
+   "bed_mm2": 822,
+   "ok": true,
+   "qty": 2,
+   "grams_solid": 115
+  },
+  {
+   "name": "ENC-100_bowl",
+   "bbox": [
+    218.6,
+    222.0,
+    48.7
+   ],
+   "cm3": 165.9,
+   "bridged_mm2": 13,
+   "bed_mm2": 21028,
+   "ok": true,
+   "qty": 1,
+   "grams_solid": 211
+  },
+  {
+   "name": "ENC-100_bracket_A",
+   "bbox": [
+    46.2,
+    132.1,
+    15.2
+   ],
+   "cm3": 8.0,
+   "bridged_mm2": 372,
+   "bed_mm2": 1216,
+   "ok": true,
+   "qty": 1,
+   "grams_solid": 10
+  },
+  {
+   "name": "ENC-100_bracket_B",
+   "bbox": [
+    46.7,
+    132.8,
+    15.2
+   ],
+   "cm3": 8.0,
+   "bridged_mm2": 372,
+   "bed_mm2": 1216,
+   "ok": true,
+   "qty": 1,
+   "grams_solid": 10
+  },
+  {
+   "name": "ENC-100_bracket_C",
+   "bbox": [
+    46.5,
+    132.6,
+    15.2
+   ],
+   "cm3": 8.0,
+   "bridged_mm2": 376,
+   "bed_mm2": 1213,
+   "ok": true,
+   "qty": 1,
+   "grams_solid": 10
+  },
+  {
+   "name": "ENC-100_latch",
+   "bbox": [
+    19.8,
+    19.8,
+    47.0
+   ],
+   "cm3": 3.5,
+   "bridged_mm2": 2,
+   "bed_mm2": 95,
+   "ok": true,
+   "qty": 3,
+   "grams_solid": 4
+  },
+  {
+   "name": "ENC-100_hall_mount",
+   "bbox": [
+    16.4,
+    23.9,
+    22.0
+   ],
+   "cm3": 3.1,
+   "bridged_mm2": 66,
+   "bed_mm2": 165,
+   "ok": true,
+   "qty": 1,
+   "grams_solid": 4
+  },
+  {
+   "name": "ENC-100_hall_slide",
+   "bbox": [
+    14.1,
+    14.0,
+    24.5
+   ],
+   "cm3": 1.4,
+   "bridged_mm2": 84,
+   "bed_mm2": 42,
+   "ok": true,
+   "qty": 1,
+   "grams_solid": 2
+  },
+  {
+   "name": "ENC-100_fit_test_panel_slice",
+   "bbox": [
+    57.0,
+    189.6,
+    30.0
+   ],
+   "cm3": 28.2,
+   "bridged_mm2": 664,
+   "bed_mm2": 714,
+   "ok": true,
+   "qty": 1,
+   "grams_solid": 36
+  }
+ ],
+ "estimates": {
+  "bowl_g": 224,
+  "panel_g": 117,
+  "bowl_weight_N": 2.2,
+  "bowl_design_offset_gmm": 2.5,
+  "bowl_imbalance_gmm": 166,
+  "imbalance_force_200rpm_N": 0.073,
+  "latch_centrifugal_200rpm_N": 0.13,
+  "bowl_hoop_stress_200rpm_MPa": 0.0069,
+  "blade_mismatch_allowed_gmm": 181,
+  "snap_strain_pct": 0.47,
+  "snap_hold_N": 17.6,
+  "magnet_pull_per_panel_N": 7.0,
+  "panel_weight_N": 1.2,
+  "heat": [
+   {
+    "W": 1.7,
+    "air": 34,
+    "motor": 39,
+    "board": 41
+   },
+   {
+    "W": 5.0,
+    "air": 50,
+    "motor": 66,
+    "board": 73
+   }
+  ],
+  "heat_no_damping": null
+ }
+}

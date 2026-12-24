@@ -1,9 +1,14 @@
 # State
 
-Last updated: **2026-11-13** (Matter No Response wedge and watchdog, America/Vancouver).
+Last updated: **2026-12-24** (housing designed in CAD, America/Vancouver).
 
 ## Now
 
+- **Housing (ENC-100) is designed in CAD, not printed.** Three fluted drum panels on ceiling
+  brackets, a one-piece turning bowl, and an optional adjustable Hall mount. All automated
+  clearance and removal checks pass; heat, noise and forces are calculated only. Michael has
+  not reviewed the look yet. See [housing.md](housing.md) and
+  [cad/housing](../cad/housing/README.md).
 - **Final tuning remains, then the aesthetic housing.** Michael's September 30 owner status
   supersedes interim installation as the primary pending step. Housing includes the integrated
   Hall sensor holder and sound dampening cover; the Hall harness is built and done. See
@@ -53,6 +58,9 @@ sound dampening cover, is Michael's remaining-work sequence as of September 30. 
 [build.md](build.md) and [housing.md](housing.md). The existing bench qualification limits
 and historical evidence remain; no new test or commissioning result was recorded here.
 Keep UniFi multicast enhancement enabled.
+
+For the housing: Michael reacts to the look, measures the five items under "Assumed until
+measured" in [housing.md](housing.md), then prints one bracket and the panel slice as a fit test.
 
 The V1 offer-rejection reply is drafted separately; await Michael's send confirmation
 or a further JLCPCB response before recording a change in the complaint's status.

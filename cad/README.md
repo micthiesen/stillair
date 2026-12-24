@@ -20,6 +20,10 @@ Name every export `<PART>_rev<X>.<ext>` and commit it **as sent**. The point is 
 revision diffs against the geometry that was actually quoted, not against the live OnShape
 model, which keeps moving.
 
+**ENC-100, the housing, is different:** it is CadQuery source, not an OnShape export. Source,
+parameters, checks and generated STEP/STL files are in [`housing/`](housing/README.md).
+Unreleased; nothing printed yet.
+
 ## Ordering at JLCCNC
 
 Learned ordering MP-100 (2026-07-27). The CNC service is **jlccnc.com**, separate from the

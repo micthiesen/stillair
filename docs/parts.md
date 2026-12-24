@@ -484,7 +484,8 @@ housing; the Hall harness is already built and done. No new qualification is cla
 - ENC-100 is now a two-motion housing system: a stationary upper enclosure from MP-100 to
   the MC-100 region, plus a securely hub-mounted lower cover rotating with RH-100 and the
   GL100 outer rotor. The two sections have a non-contact running gap. Functional requirements
-  are in [housing.md](housing.md); Michael owns the aesthetic form and detailed CAD.
+  and the 2026-12-24 design are in [housing.md](housing.md); Michael has the final say on
+  its look.
 - The stationary section integrates the final stationary Hall-sensor mount. The rotating hub
   retains the tach magnet.
 - No fixed split plane, wall profile, closure-screw pattern, or mandatory vent area remains.
@@ -494,10 +495,8 @@ housing; the Hall harness is already built and done. No new qualification is cla
   secondary retention with the final CAD.
 - Cable notch: 14 × 8 mm on the **15°** line, **open at the top rim** (not a closed hole) so
   the stationary enclosure separates from a cable clamped to MP-100. See "Cable entry" above.
-- Housing clearances and the visual transition between stationary and rotating sections are
-  derived at design time. Blade tops at Z115.2 sweep r >= 110, while the former full-diameter
-  wall envelope reached r <= 106, leaving only about 4 mm radial gap where their heights
-  overlap. Preserve the functional gaps in [housing.md](housing.md).
+- The drum ends at Z110.2, 8 mm above the v3 blade tops (Z118.2), so drum and blades never
+  overlap in height. `cad/housing/build.py` checks every still-to-turning gap.
 
 ## Tether and design loads
 
@@ -641,13 +640,13 @@ Rejected alternatives (same r96, same 60° spacing, different phase):
 | SP-100 | 1 | Capture spindle | Ø16 flanged, 17-4PH | CNC turn + cross-drill |
 | RH-100 | 1 | Rotor hub | Ø200 × 8, 6061-T6 | CNC mill/turn |
 | KD-100 | 1 | Catcher disk | Ø44 × Ø13.5 × 4, DIN 440 A4 | Purchased (Accu HDW-M12-A4) |
-| BR-100 | 1 | Current provisional Hall bracket; final mount integrates into stationary ENC-100 | — | Owner hand-fab, installed |
+| BR-100 | 1 | Current provisional Hall bracket; optional printed replacement in `cad/housing/` | — | Owner hand-fab, installed |
 | ~~MR-100~~ | — | ~~Magnet / slug retaining cap~~ deleted 2026-08-01: inserts epoxied in | | |
 | CW-100 | 2 | Matched balance slugs | Brass, mass-trimmed | Turn + trim |
 | BL-100 | 4 | Wood blade | 9 mm Baltic birch | CNC router |
 | LS-100 | 6 | Load spreader | 65 × 15 × 2, 6061 | Laser/waterjet |
 | EB-100 | 1 | PCB bracket | 1.5 mm 5052 or print | Bend or print |
-| ENC-100 | 1 system | Stationary upper enclosure + rotating lower cover | Printed polymer, final selection owner-controlled | Print |
+| ENC-100 | 1 system | Stationary drum (3 panels, 3 brackets) + rotating bowl (3 latches); designed 2026-12-24, unprinted, see `cad/housing/` | UL94 V-0 PETG; black PETG HF for fit tests only | Print |
 
 ## Fabrication gates
 
