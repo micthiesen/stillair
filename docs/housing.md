@@ -7,12 +7,13 @@ service, retention and moving clearances; they hold for any later redesign too.
 ## The design (2026-12-24, CAD only)
 
 **Status, 2026-12-24: designed and checked in CAD only. Nothing is printed, fitted, tested or
-measured.** The look is a proposal for Michael to react to.
+measured.** Michael likes the look and the mechanism; keep both.
 
 - **Fit test: ready, on hold.** Michael answered "Not yet". Do not slice it or send it to the
-  printer until he asks. It is bracket B plus the 30 mm panel slice, in black PETG HF:
-  `cad/housing/out/ENC-100_bracket_B.stl` and `cad/housing/out/ENC-100_fit_test_panel_slice.stl`.
-- **Rebuild both, with every other part and all checks,** from a clean checkout's root:
+  printer until he asks. It is four small prints in black PETG HF, all in `cad/housing/out/`:
+  `ENC-100_bracket_B.stl`, `ENC-100_leg.stl`, `ENC-100_fit_test_panel_slice.stl` (top 30 mm, every
+  hook) and `ENC-100_fit_test_leg_strip.stl` (a strip down to the leg's hook).
+- **Rebuild them, with every other part and all checks,** from a clean checkout's root:
   `uv run cad/housing/build.py`
 - **All five measurements are still open:** see "Assumed until measured" below.
 - **Final print material:** latches in Bambu PC FR, everything else in V-0 PETG.
@@ -25,7 +26,8 @@ rechecks everything.
 | Part | Qty | Moves? | Held by |
 |---|---|---|---|
 | Ceiling bracket A, B, C | 3 | no | Two M3 x 8 each into MP-100's ENC-100 taps, 2.9 mm of thread |
-| Drum panel, 120 degrees | 2 + 1 with the cable notch | no | Hangs on three lipped shelves; three magnet pairs hold it down |
+| Leg | 3 | no | One M3 x 12 and a nylon lock nut under each bracket's middle shelf, fitted once |
+| Drum panel, 120 degrees | 2 + 1 with the cable notch | no | Rests on two shelves, pinched low down by the leg; two magnet joints help hold it down |
 | Bowl, one piece | 1 | turns with the hub | Three quarter-turn latches, plus three snap fingers |
 | Latch | 3 | turns with the bowl | Tongue over the hub's top face |
 | Hall mount and slide | 1 + 1, optional | no | MC-100's two M3 taps |
@@ -33,9 +35,12 @@ rechecks everything.
 - **Drum on MP-100 only.** It touches neither MC-100 nor the standoffs, so the motor carrier
   cannot drive it as a loudspeaker. The brackets differ because MP-100's tap circle was
   machined 0.64 mm off centre; each bracket corrects its own pair, so the panels are identical.
-- **Panels lift 2.4 mm and pull straight out.** A twist lock was rejected: with all three
-  panels up there is no room to twist one. With every magnet gone the 2 mm lips still hold; the
-  panel has to rise past all three at once. Magnets pull about 7 N per panel (calculated).
+- **Panels lift 2.8 mm and pull straight out.** A twist lock was rejected: with all three
+  panels up there is no room to twist one. With every magnet and leg gone the 2 mm lips still
+  hold; the panel has to rise past all three at once. The middle shelf and all lips only catch:
+  they sit in open air. Magnets pull about 7 N per panel, and lifting one off takes about 34 N,
+  38 N with N52 discs like the tach magnet's, and up to 48 N if every part comes out tight
+  (calculated).
 - **Rejected:** magnets alone (a panel's weight would hang on glue) and screws (as secure as the
   shelf, but visible heads and a driver overhead for every removal).
 - **The bowl goes straight up past the fitted blades.** Its rim is notched for the blade roots.
@@ -65,7 +70,8 @@ at 170 RPM. Record it as `TACH-03B`.
 
 `damping_layers` x `damping_layer_t` sets the sheet allowed for on the motor; the total may be
 up to **5.5 mm** (2 x 2.5 fits). Recommendation: put it on the still parts, meaning the motor's
-4 mm static band, MC-100 and the inside of the drum. Leave the turning shell bare. Sheet there
+4 mm static band, MC-100 and the inside of the drum. Start the drum lining 9 mm below the
+panel's top edge, so it cannot buzz on MP-100, and cut it out around the leg's hook. Leave the turning shell bare. Sheet there
 adds an unbalanced mass, can bridge the 0.6 mm running gap, insulates the shell, and is thrown
 outward if its adhesive lets go. The geometry clears it either way.
 
@@ -79,8 +85,8 @@ outward if its adhesive lets go. The geometry clears it either way.
 - **Fallback:** Bambu PC FR if the thermal test runs hot. It needs a 110 C bed and may warp at
   222 mm across.
 - **Latches:** print the final three in polycarbonate (Bambu PC FR). They touch the hub beside
-  the motor, estimated at up to 66 C. The tongue sees about 2 MPa, assuming foam that pushes
-  back at 60 kPa on its 6 x 14 mm pads plus the bowl's weight, but PETG HF's glass transition is 66 C and PETG V0 deflects at 68 C (1.8 MPa),
+  the motor, estimated at up to 66 C. The tongue sees about 3 MPa, assuming foam that pushes
+  back at 60 kPa on its 10 x 14 mm pads plus the bowl's weight, but PETG HF's glass transition is 66 C and PETG V0 deflects at 68 C (1.8 MPa),
   so PETG could creep over long hours at full speed. Bambu's store lists PC FR at 113 C heat
   deflection (load not stated). The snap fingers carry no load in use and stay PETG.
 - `shrink_xy` scales the exported STLs once a test print has been measured.
@@ -98,17 +104,98 @@ The heat figures stack pessimistic assumptions: all power inside, no ceiling con
 airflow from the blades. The 5 W margin is still thin, so `DRV-05` and `PCB-V2-THERM-01`
 decide. `vents` in `params.py` adds slots high in the drum if they are needed.
 
-Panel vibration (`modes.py`, finite elements, hooks taken as rigid): first modes near 52, 105
-and 180 Hz bare, and 38, 77 and 131 Hz with the 2 mm lining's mass. The motor's electrical
-frequency runs 17 to 57 Hz from 50 to 170 RPM and its sixth harmonic 100 to 340 Hz, so some
-speed will always land on a mode. At 50 RPM the 17 Hz electrical tone sits well below the first
-one. What keeps the panels quiet is therefore isolation from MC-100, tape at every contact and
-the lining, not avoiding resonance. A thin felt strip in the three seams lets the panels brace
-each other. Listening decides.
+### Rattle and hum (calculated, 2026-12-24)
+
+**Fluted look only.** After these changes the plain and taper looks were not rechecked, for rattle
+or for clearance. Run `uv run cad/housing/build.py --matrix` before choosing either.
+
+`vibration.py` models one panel, its bracket and leg, the tape and the lining as solid finite
+elements, on a ceiling plate that moves on its anchors. `build.py` fails if any joint has less
+than three times the grip the worst shaking asks for. Nobody has measured any vibration.
+
+| What shakes it | Per turn | 50 RPM | 100 RPM | 170 RPM |
+|---|---|---|---|---|
+| Balance | 1 | 0.8 Hz | 1.7 Hz | 2.8 Hz |
+| Blades passing | 3 | 2.5 | 5 | 8.5 |
+| **Motor tone**: the current's own frequency, 20 pole pairs | 20 | 16.7 | 33.3 | 56.7 |
+| Slot cogging, only from uneven magnets | 36 | 30 | 60 | 102 |
+| 2 x motor tone, and cogging from uneven slots | 40 | 33 | 67 | 113 |
+| 6 x motor tone, torque ripple | 120 | 100 | 200 | 340 |
+| Cogging, 36 slots x 40 poles | 360 | 300 | 600 | 1020 |
+| Drive switching | - | 25 kHz | 25 kHz | 25 kHz |
+
+The 36-slot count comes from one distributor's listing, not CubeMars. Logs also hold an
+occasional unidentified chirp and coil whine; neither is in the model.
+
+**First tones of a panel: 34 to 48 Hz** (old soft tape to aged stiff tape, 41 and 43 Hz as new).
+They are the panel bending while the bracket gives a little: the panel holds 62% and 36% of the
+energy, bracket and leg 24% and 45%, the tape 14% and 19%. So a panel flexes and nods; it does
+not bounce on its shelves. Next come 74 to 123 Hz. A finer mesh moves these by less than 1%.
+The earlier figures here (52 Hz bare, 38 Hz lined) took the hooks as rigid; the same design with real tape came out at 18 to 25 Hz.
+
+- **Motor tone meets the first tones at 102 to 143 RPM.** This is the worst speed.
+- Twice the motor tone meets them at 51 to 72 RPM, slot cogging at 57 to 80 RPM.
+- Six times the motor tone runs through the next group at 37 to 62 RPM and higher ones above.
+
+| Joint | Holds | Worst shaking asks | Factor, worst | Factor, likely |
+|---|---|---|---|---|
+| Panel on its shelves, lifting | 3.4 N a shelf | 0.79 N | 4.2 | 136 |
+| Panel on its shelves, sliding | 1.7 N | 0.55 N | 3.1 | 131 |
+| Leg's pinch, opening | 3.1 N | 0.57 N | 5.5 | over 300 |
+| Leg's pinch, sideways | 3.1 N | 0.50 N | 6.2 | over 300 |
+| Leg's pinch, up and down | 1.8 N | 0.57 N | 3.2 | over 300 |
+| Panel to panel (open gap) | 0.62 mm | 0.17 mm | 3.7 | 224 |
+| Spare hook faces, middle shelf (open gap) | 0.30 mm | 0.02 mm | 15 | over 300 |
+| Bowl on a latch, lifting | 4.9 N | 1.4 N | 3.5 | 137 |
+| Bowl on its latches, sliding | 9.3 N | 2.8 N | 3.3 | 129 |
+| Snap fingers (open gap) | 0.30 mm | 0.05 mm | 6.3 | over 300 |
+| Bracket screws | 40 N | 2.8 N | 14 | over 300 |
+| Leg screw | 500 N mm | 21 N mm | 24 | over 300 |
+| Hall mount and slide | 20 N | 0.56 N | 36 | over 300 |
+
+Two spots are kept apart rather than calculated: the cable (wrapped) and the tether (12 mm away).
+
+**Hum:** if all of a panel's motion turned into sound, it would be 2 dB over the threshold of
+hearing at 2 m in the likely case, so inaudible in a normal room, and 33 dB over it with the
+worst forces, which would be plainly heard. Vibration on the ceiling plate decides which.
+
+What makes the worst case: PETG damping 1% (2% loss factor, no credit for the lining), every
+part off by 0.2 mm, tape at half its thickness, the arm at half its force, magnets 20% weaker,
+and the mount at its most unhelpful stiffness from about half of calculated upward. Forces are
+the largest that would plausibly have gone unnoticed: 0.06 N m cogging (2% of rated torque),
+0.03 N m ripple (10% of the torque at 170 RPM) and 0.5 N sideways.
+
+- **Each panel sits on three points:** two tape strips, and the leg's V-shaped nose, which also
+  centres it. Without that, friction could leave a panel hard against its neighbour.
+- **Magnets and foam only add margin.** With both gone, the panels still hold 19 times and
+  the bowl 3.3 times what the likely shaking asks. Under the worst shaking a panel's
+  factor would drop to 0.8 to 1.1 without magnets, so it could tick: do not leave them out.
+- **The tones cannot be tuned away.** The motor tone and its double sweep 17 to 113 Hz, straight
+  through the panel's first modes, so quiet rests on grip and damping.
+- **Start-up is not a jolt:** the stored settings raise the alignment current at 1 A/s. Raising
+  that rate a lot would need this checked again.
+- **Left out:** wear over years, the edge of a tape strip lightening as a panel tilts (it stays
+  pressed as a whole), and whether a bowl mode lands on a snap finger's own 340 Hz.
+- **Anything that rattles anyway** is most likely a loose cable, screw or lining edge.
+
+Fit these to keep it that way:
+
+- Shelves: 0.8 mm solid silicone rubber tape (about 40A), 5 mm wide, on the two outer shelves
+  only, centred at r99.7. Leave the middle shelf bare.
+- Leg: 0.3 mm cloth tape on the flat face of the rigid post. Nothing on the arm.
+- Bracket screws: a small drop of medium threadlocker inside the plate's threaded hole. Keep it
+  off the plastic, which it can crack. Leg screw: nylon lock nut, no threadlocker.
+- Bowl: extra-soft silicone foam, 5 mm, 10 x 14 mm on each pad, closed to 3.5 mm.
+- Cable: felt or foam where it passes the notch. No bare cable against a panel.
+- Seams stay open. No felt in them.
+
+Optional, and the one measurement worth having: a phone taped flat to the ceiling plate with an
+accelerometer app, recording 30 s at 50, 70, 100, 130 and 170 RPM. It replaces every assumed
+force above.
 
 ### Assumed until measured
 
-1. Real gap from MP-100 to the ceiling (2.5 mm assumed; 1.5 is the least that works).
+1. Real gap from MP-100 to the ceiling (2.5 mm assumed; 1.6 is the least that works).
 2. Where the controller really sits: nothing may reach past r87.5 or below Z60.
 3. Hub runout, axial and radial (the seam allows about 2 mm of either).
 4. Magnet size (6.35 x 3.18 mm).

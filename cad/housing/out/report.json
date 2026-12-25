@@ -22,14 +22,17 @@
   "blade_axial": 8.0,
   "cuff_h": 4.0,
   "flute_fade": 15.0,
-  "panel_gap": 0.4,
+  "panel_gap": 1.1,
   "rib_h": 6.0,
   "lip_h": 2.0,
-  "lift_spare": 0.4,
+  "lift_spare": 0.8,
   "pad_t": 0.8,
+  "grip_t": 0.3,
+  "arm_push": 1.3,
   "shelf_z": 16.0,
   "ledge_angle": 29.0,
-  "magnet_skin": 0.8,
+  "magnet_stack": 2,
+  "magnet_skin": 0.6,
   "magnet_fit": 0.25,
   "screw_len": 8.0,
   "washer_t": 0.5,
@@ -58,13 +61,21 @@
     "a": "bowl",
     "b": "drum",
     "gap": 2.87,
-    "at": 8.0,
+    "at": 116.0,
     "need": 2.85,
     "ok": true
    },
    {
     "a": "bowl",
     "b": "brackets",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "bowl",
+    "b": "legs",
     "gap": 10.0,
     "at": 0.0,
     "need": 2.0,
@@ -184,6 +195,14 @@
    },
    {
     "a": "latches",
+    "b": "legs",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "latches",
     "b": "Hall mount",
     "gap": 5.52,
     "at": 0.0,
@@ -296,6 +315,14 @@
    },
    {
     "a": "hub and bolts",
+    "b": "legs",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "hub and bolts",
     "b": "Hall mount",
     "gap": 3.72,
     "at": 68.0,
@@ -345,6 +372,14 @@
    {
     "a": "blades",
     "b": "brackets",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "blades",
+    "b": "legs",
     "gap": 10.0,
     "at": 0.0,
     "need": 2.0,
@@ -424,6 +459,14 @@
    },
    {
     "a": "motor shell (damped)",
+    "b": "legs",
+    "gap": 10.0,
+    "at": 0.0,
+    "need": 2.0,
+    "ok": true
+   },
+   {
+    "a": "motor shell (damped)",
     "b": "Hall mount",
     "gap": 3.7,
     "at": 96.0,
@@ -475,21 +518,21 @@
    {
     "a": "drum",
     "b": "standoffs",
-    "gap": 24.37,
+    "gap": 24.38,
     "need": 3.0,
     "ok": true
    },
    {
     "a": "drum",
     "b": "standoff screws",
-    "gap": 24.28,
+    "gap": 24.29,
     "need": 3.0,
     "ok": true
    },
    {
     "a": "drum",
     "b": "motor carrier",
-    "gap": 17.12,
+    "gap": 8.36,
     "need": 3.0,
     "ok": true
    },
@@ -587,7 +630,7 @@
    {
     "a": "brackets",
     "b": "tether",
-    "gap": 8.49,
+    "gap": 8.41,
     "need": 3.0,
     "ok": true
    },
@@ -595,6 +638,69 @@
     "a": "brackets",
     "b": "Hall board",
     "gap": 30.0,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "legs",
+    "b": "standoffs",
+    "gap": 30.0,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "legs",
+    "b": "standoff screws",
+    "gap": 30.0,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "legs",
+    "b": "motor carrier",
+    "gap": 3.02,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "legs",
+    "b": "controller",
+    "gap": 16.7,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "legs",
+    "b": "motor base",
+    "gap": 30.0,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "legs",
+    "b": "cable",
+    "gap": 17.66,
+    "need": 0.5,
+    "ok": true
+   },
+   {
+    "a": "legs",
+    "b": "cable clips",
+    "gap": 13.15,
+    "need": 0.8,
+    "ok": true
+   },
+   {
+    "a": "legs",
+    "b": "tether",
+    "gap": 9.7,
+    "need": 3.0,
+    "ok": true
+   },
+   {
+    "a": "legs",
+    "b": "Hall board",
+    "gap": 19.86,
     "need": 3.0,
     "ok": true
    },
@@ -623,7 +729,7 @@
    {
     "a": "panel_A",
     "b": "its bracket",
-    "gap": 0.42,
+    "gap": 0.4,
     "need": 0.35,
     "ok": true,
     "note": "filled by tape"
@@ -631,7 +737,7 @@
    {
     "a": "panel_B",
     "b": "its bracket",
-    "gap": 0.42,
+    "gap": 0.4,
     "need": 0.35,
     "ok": true,
     "note": "filled by tape"
@@ -639,16 +745,64 @@
    {
     "a": "panel_C",
     "b": "its bracket",
-    "gap": 0.42,
+    "gap": 0.4,
     "need": 0.35,
     "ok": true,
     "note": "filled by tape"
    },
    {
+    "a": "panel_A",
+    "b": "its leg, arm aside",
+    "gap": 0.3,
+    "need": 0.25,
+    "ok": true,
+    "note": "cloth tape"
+   },
+   {
+    "a": "leg A",
+    "b": "its bracket",
+    "gap": 0.0,
+    "need": 0.0,
+    "ok": true,
+    "note": "screwed contact"
+   },
+   {
+    "a": "panel_B",
+    "b": "its leg, arm aside",
+    "gap": 0.3,
+    "need": 0.25,
+    "ok": true,
+    "note": "cloth tape"
+   },
+   {
+    "a": "leg B",
+    "b": "its bracket",
+    "gap": 0.0,
+    "need": 0.0,
+    "ok": true,
+    "note": "screwed contact"
+   },
+   {
+    "a": "panel_C",
+    "b": "its leg, arm aside",
+    "gap": 0.3,
+    "need": 0.25,
+    "ok": true,
+    "note": "cloth tape"
+   },
+   {
+    "a": "leg C",
+    "b": "its bracket",
+    "gap": 0.0,
+    "need": 0.0,
+    "ok": true,
+    "note": "screwed contact"
+   },
+   {
     "a": "panel",
     "b": "next panel",
-    "gap": 0.4,
-    "need": 0.3,
+    "gap": 1.1,
+    "need": 1.0,
     "ok": true
    }
   ],
@@ -728,36 +882,36 @@
   ],
   "panel_path": [
    {
-    "name": "panel A: lift 2.4, pull out",
+    "name": "panel A: lift 2.8, pull out",
     "steps": 65,
     "overlap": 0.0,
     "ok": true,
-    "note": "2.1 mm left to the ceiling"
+    "note": "1.7 mm left to the ceiling"
    },
    {
-    "name": "panel B: lift 2.4, pull out",
+    "name": "panel B: lift 2.8, pull out",
     "steps": 65,
     "overlap": 0.0,
     "ok": true,
-    "note": "2.1 mm left to the ceiling"
+    "note": "1.7 mm left to the ceiling"
    },
    {
-    "name": "panel C: lift 2.4, pull out",
+    "name": "panel C: lift 2.8, pull out",
     "steps": 65,
     "overlap": 0.0,
     "ok": true,
-    "note": "2.1 mm left to the ceiling"
+    "note": "1.7 mm left to the ceiling"
    }
   ],
   "panel_retention": [
    {
     "name": "panel A blocked: drop 1.5 mm",
-    "overlap": 304.3,
+    "overlap": 269.3,
     "ok": true
    },
    {
     "name": "panel A blocked: pull out 2 mm",
-    "overlap": 49.1,
+    "overlap": 50.3,
     "ok": true
    },
    {
@@ -767,17 +921,17 @@
    },
    {
     "name": "panel A blocked: twist 1.5 deg",
-    "overlap": 196.2,
+    "overlap": 456.6,
     "ok": true
    },
    {
     "name": "panel B blocked: drop 1.5 mm",
-    "overlap": 304.3,
+    "overlap": 269.3,
     "ok": true
    },
    {
     "name": "panel B blocked: pull out 2 mm",
-    "overlap": 49.1,
+    "overlap": 50.3,
     "ok": true
    },
    {
@@ -787,17 +941,17 @@
    },
    {
     "name": "panel B blocked: twist 1.5 deg",
-    "overlap": 196.2,
+    "overlap": 506.2,
     "ok": true
    },
    {
     "name": "panel C blocked: drop 1.5 mm",
-    "overlap": 304.3,
+    "overlap": 269.3,
     "ok": true
    },
    {
     "name": "panel C blocked: pull out 2 mm",
-    "overlap": 49.1,
+    "overlap": 50.3,
     "ok": true
    },
    {
@@ -807,7 +961,7 @@
    },
    {
     "name": "panel C blocked: twist 1.5 deg",
-    "overlap": 196.2,
+    "overlap": 506.2,
     "ok": true
    }
   ],
@@ -815,8 +969,8 @@
    {
     "name": "panel hangs stable, cannot swing off",
     "ok": true,
-    "volume": 92348.48808806465,
-    "note": "weight acts at r90.1, hooks reach r81.0 to r103.3; swing stops at 10 deg, unhooking needs 13"
+    "volume": 94015.67685454444,
+    "note": "weight acts at r90.4, hooks reach r81.0 to r103.3; swing stops at 10 deg, unhooking needs 13"
    }
   ],
   "bowl_path": [
@@ -878,21 +1032,21 @@
    {
     "name": "Hall gap 5.7 mm",
     "gap": 2.02,
-    "drum": 19.5,
+    "drum": 17.9,
     "field_mT": 40.0,
     "ok": true
    },
    {
     "name": "Hall gap 6.0 mm",
     "gap": 2.32,
-    "drum": 19.4,
+    "drum": 17.7,
     "field_mT": 36.0,
     "ok": true
    },
    {
     "name": "Hall gap 9.7 mm",
     "gap": 3.4,
-    "drum": 19.2,
+    "drum": 15.7,
     "field_mT": 12.0,
     "ok": true
    }
@@ -920,10 +1074,10 @@
   "magnets": [
    {
     "name": "drum magnets to Hall chip",
-    "gap": 86.3,
+    "gap": 94.2,
     "need": 30.0,
     "ok": true,
-    "note": "0.092 mT with all 18 magnets the same way up; the chip switches at 0.5 to 6.8"
+    "note": "0.071 mT with all 18 magnets the same way up; the chip switches at 0.5 to 6.8"
    }
   ],
   "extents": [
@@ -934,36 +1088,207 @@
     "ok": true,
     "note": "Z154.0; blades reach Z149.2, doors allow Z160"
    }
+  ],
+  "will it rattle (worst case, factor over the shaking)": [
+   {
+    "name": "panel on its shelves, lifting",
+    "factor": 4.2,
+    "need": 3.0,
+    "usual": 136,
+    "have": "3.36 N",
+    "asked": "0.79 N",
+    "ok": true,
+    "note": "weight, spring arm, magnets"
+   },
+   {
+    "name": "panel on its shelves, sliding",
+    "factor": 3.1,
+    "need": 3.0,
+    "usual": 131,
+    "have": "1.68 N",
+    "asked": "0.55 N",
+    "ok": true,
+    "note": "the same, by friction on tape"
+   },
+   {
+    "name": "leg's pinch on the panel, opening",
+    "factor": 5.5,
+    "need": 3.0,
+    "usual": 438,
+    "have": "3.13 N",
+    "asked": "0.57 N",
+    "ok": true,
+    "note": "spring arm"
+   },
+   {
+    "name": "leg's pinch on the panel, sideways",
+    "factor": 6.2,
+    "need": 3.0,
+    "usual": 531,
+    "have": "3.13 N",
+    "asked": "0.5 N",
+    "ok": true,
+    "note": "V-shaped nose in its groove"
+   },
+   {
+    "name": "leg's pinch on the panel, up and down",
+    "factor": 3.2,
+    "need": 3.0,
+    "usual": 381,
+    "have": "1.83 N",
+    "asked": "0.57 N",
+    "ok": true,
+    "note": "spring arm, by friction"
+   },
+   {
+    "name": "panel to panel at the seams",
+    "factor": 3.7,
+    "need": 3.0,
+    "usual": 224,
+    "have": "0.617 mm",
+    "asked": "0.17 mm",
+    "ok": true,
+    "note": "open gap, panels centred"
+   },
+   {
+    "name": "spare hook faces and middle shelf",
+    "factor": 15.0,
+    "need": 3.0,
+    "usual": 1097,
+    "have": "0.3 mm",
+    "asked": "0.02 mm",
+    "ok": true,
+    "note": "open gap"
+   },
+   {
+    "name": "bowl on its latches, lifting",
+    "factor": 3.5,
+    "need": 3.0,
+    "usual": 137,
+    "have": "4.94 N",
+    "asked": "1.4 N",
+    "ok": true,
+    "note": "bowl's weight, foam pads"
+   },
+   {
+    "name": "bowl on its latches, sliding",
+    "factor": 3.3,
+    "need": 3.0,
+    "usual": 129,
+    "have": "9.26 N",
+    "asked": "2.8 N",
+    "ok": true,
+    "note": "the same, by friction"
+   },
+   {
+    "name": "bowl's snap fingers on the hub",
+    "factor": 6.3,
+    "need": 3.0,
+    "usual": 305,
+    "have": "0.3 mm",
+    "asked": "0.047 mm",
+    "ok": true,
+    "note": "open gap"
+   },
+   {
+    "name": "bracket screws in the ceiling plate",
+    "factor": 14.4,
+    "need": 3.0,
+    "usual": 2228,
+    "have": "40 N",
+    "asked": "2.8 N",
+    "ok": true,
+    "note": "two M3, threadlocker"
+   },
+   {
+    "name": "leg on its bracket",
+    "factor": 24.3,
+    "need": 3.0,
+    "usual": 3214,
+    "have": "500 N mm",
+    "asked": "21 N mm",
+    "ok": true,
+    "note": "one M3 with lock nut, key"
+   },
+   {
+    "name": "Hall mount and slide (optional)",
+    "factor": 35.8,
+    "need": 3.0,
+    "usual": 3313,
+    "have": "20 N",
+    "asked": "0.56 N",
+    "ok": true,
+    "note": "M3 screws"
+   },
+   {
+    "name": "panel on its shelves, lifting: magnets and foam gone",
+    "factor": 20.0,
+    "need": 3.0,
+    "ok": true,
+    "note": "usual shaking"
+   },
+   {
+    "name": "panel on its shelves, sliding: magnets and foam gone",
+    "factor": 19.2,
+    "need": 3.0,
+    "ok": true,
+    "note": "usual shaking"
+   },
+   {
+    "name": "bowl on its latches, lifting: magnets and foam gone",
+    "factor": 11.0,
+    "need": 3.0,
+    "ok": true,
+    "note": "usual shaking"
+   },
+   {
+    "name": "bowl on its latches, sliding: magnets and foam gone",
+    "factor": 3.3,
+    "need": 3.0,
+    "ok": true,
+    "note": "usual shaking"
+   },
+   {
+    "name": "panel can be lifted off by hand",
+    "force_N": "34 to 48",
+    "ok": true
+   },
+   {
+    "name": "spring arm is not overstrained",
+    "strain_pct": 0.43,
+    "push_N": 9.4,
+    "ok": true
+   }
   ]
  },
  "parts": [
   {
    "name": "ENC-100_panel_cable",
    "bbox": [
-    60.1,
-    192.1,
+    59.8,
+    191.7,
     108.2
    ],
-   "cm3": 90.2,
-   "bridged_mm2": 664,
-   "bed_mm2": 822,
+   "cm3": 91.9,
+   "bridged_mm2": 716,
+   "bed_mm2": 819,
    "ok": true,
    "qty": 1,
-   "grams_solid": 115
+   "grams_solid": 117
   },
   {
    "name": "ENC-100_panel",
    "bbox": [
-    60.1,
-    192.1,
+    59.8,
+    191.7,
     108.2
    ],
-   "cm3": 90.9,
-   "bridged_mm2": 664,
-   "bed_mm2": 822,
+   "cm3": 92.6,
+   "bridged_mm2": 716,
+   "bed_mm2": 819,
    "ok": true,
    "qty": 2,
-   "grams_solid": 115
+   "grams_solid": 118
   },
   {
    "name": "ENC-100_bowl",
@@ -972,54 +1297,68 @@
     222.0,
     48.7
    ],
-   "cm3": 165.9,
+   "cm3": 170.9,
    "bridged_mm2": 13,
    "bed_mm2": 21028,
    "ok": true,
    "qty": 1,
-   "grams_solid": 211
+   "grams_solid": 217
   },
   {
    "name": "ENC-100_bracket_A",
    "bbox": [
     46.2,
     132.1,
-    15.2
+    18.2
    ],
-   "cm3": 8.0,
-   "bridged_mm2": 372,
-   "bed_mm2": 1216,
+   "cm3": 16.6,
+   "bridged_mm2": 355,
+   "bed_mm2": 1470,
    "ok": true,
    "qty": 1,
-   "grams_solid": 10
+   "grams_solid": 21
   },
   {
    "name": "ENC-100_bracket_B",
    "bbox": [
     46.7,
     132.8,
-    15.2
+    18.2
    ],
-   "cm3": 8.0,
-   "bridged_mm2": 372,
-   "bed_mm2": 1216,
+   "cm3": 19.3,
+   "bridged_mm2": 354,
+   "bed_mm2": 1472,
    "ok": true,
    "qty": 1,
-   "grams_solid": 10
+   "grams_solid": 24
   },
   {
    "name": "ENC-100_bracket_C",
    "bbox": [
     46.5,
     132.6,
-    15.2
+    18.2
    ],
-   "cm3": 8.0,
-   "bridged_mm2": 376,
-   "bed_mm2": 1213,
+   "cm3": 19.3,
+   "bridged_mm2": 355,
+   "bed_mm2": 1471,
    "ok": true,
    "qty": 1,
-   "grams_solid": 10
+   "grams_solid": 24
+  },
+  {
+   "name": "ENC-100_leg",
+   "bbox": [
+    14.3,
+    66.8,
+    8.4
+   ],
+   "cm3": 4.9,
+   "bridged_mm2": 13,
+   "bed_mm2": 581,
+   "ok": true,
+   "qty": 3,
+   "grams_solid": 6
   },
   {
    "name": "ENC-100_latch",
@@ -1066,31 +1405,45 @@
   {
    "name": "ENC-100_fit_test_panel_slice",
    "bbox": [
-    57.0,
+    56.7,
     189.6,
     30.0
    ],
-   "cm3": 28.2,
-   "bridged_mm2": 664,
-   "bed_mm2": 714,
+   "cm3": 28.4,
+   "bridged_mm2": 577,
+   "bed_mm2": 712,
    "ok": true,
    "qty": 1,
    "grams_solid": 36
+  },
+  {
+   "name": "ENC-100_fit_test_leg_strip",
+   "bbox": [
+    17.1,
+    32.0,
+    78.0
+   ],
+   "cm3": 11.8,
+   "bridged_mm2": 267,
+   "bed_mm2": 101,
+   "ok": true,
+   "qty": 1,
+   "grams_solid": 15
   }
  ],
  "estimates": {
-  "bowl_g": 224,
-  "panel_g": 117,
-  "bowl_weight_N": 2.2,
+  "bowl_g": 230,
+  "panel_g": 119,
+  "bowl_weight_N": 2.3,
   "bowl_design_offset_gmm": 2.5,
-  "bowl_imbalance_gmm": 166,
-  "imbalance_force_200rpm_N": 0.073,
+  "bowl_imbalance_gmm": 171,
+  "imbalance_force_200rpm_N": 0.075,
   "latch_centrifugal_200rpm_N": 0.13,
   "bowl_hoop_stress_200rpm_MPa": 0.0069,
   "blade_mismatch_allowed_gmm": 181,
   "snap_strain_pct": 0.47,
   "snap_hold_N": 17.6,
-  "magnet_pull_per_panel_N": 7.0,
+  "magnet_pull_per_panel_N": 7.1,
   "panel_weight_N": 1.2,
   "heat": [
    {
@@ -1106,6 +1459,203 @@
     "board": 73
    }
   ],
-  "heat_no_damping": null
+  "heat_no_damping": null,
+  "panel_modes_Hz": {
+   "soft B": [
+    34.1,
+    35.8,
+    73.6,
+    76.2,
+    106.6,
+    116.1,
+    125.2,
+    157.5
+   ],
+   "usual B": [
+    40.6,
+    42.5,
+    94.9,
+    107.6,
+    146.5,
+    169.2,
+    196.2,
+    214.1
+   ],
+   "hard B": [
+    44.1,
+    47.7,
+    101.4,
+    123.3,
+    160.7,
+    186.3,
+    234.7,
+    279.7
+   ],
+   "usual A": [
+    40.4,
+    41.9,
+    94.2,
+    107.2,
+    146.0,
+    168.9,
+    193.9,
+    213.7
+   ]
+  },
+  "what_shakes_it_Hz_at_50_100_170_RPM": {
+   "once per turn (balance)": [
+    0.8,
+    1.7,
+    2.8
+   ],
+   "blades passing": [
+    2.5,
+    5.0,
+    8.5
+   ],
+   "motor tone (current)": [
+    16.7,
+    33.3,
+    56.7
+   ],
+   "2x motor tone": [
+    33.3,
+    66.7,
+    113.3
+   ],
+   "6x motor tone (torque ripple)": [
+    100.0,
+    200.0,
+    340.0
+   ],
+   "cogging, 36 slots x 40 poles": [
+    300.0,
+    600.0,
+    1020.0
+   ]
+  },
+  "worst_joint_shaking": {
+   "mass": 0.1962542853086685,
+   "shelf lift left": {
+    "amp": 0.6531159594975063,
+    "tone": "6x motor tone",
+    "rpm": 84,
+    "hz": 167,
+    "mount": 206,
+    "dir": "side"
+   },
+   "shelf slide left": {
+    "amp": 0.4300293061051278,
+    "tone": "cogging",
+    "rpm": 44,
+    "hz": 265,
+    "mount": 200,
+    "dir": "spin"
+   },
+   "shelf lift right": {
+    "amp": 0.7919094803095047,
+    "tone": "6x motor tone",
+    "rpm": 84,
+    "hz": 167,
+    "mount": 206,
+    "dir": "side"
+   },
+   "shelf slide right": {
+    "amp": 0.5473841792222013,
+    "tone": "cogging",
+    "rpm": 55,
+    "hz": 328,
+    "mount": 211,
+    "dir": "spin"
+   },
+   "pinch open": {
+    "amp": 0.5668181368077628,
+    "tone": "motor tone",
+    "rpm": 139,
+    "hz": 46,
+    "mount": 55,
+    "dir": "side"
+   },
+   "pinch slide across": {
+    "amp": 0.501508650358547,
+    "tone": "slot cogging",
+    "rpm": 110,
+    "hz": 66,
+    "mount": 72,
+    "dir": "side"
+   },
+   "pinch slide down": {
+    "amp": 0.5715290556695933,
+    "tone": "motor tone",
+    "rpm": 139,
+    "hz": 46,
+    "mount": 55,
+    "dir": "side"
+   },
+   "edge": {
+    "amp": 0.08405347634655452,
+    "tone": "motor tone",
+    "rpm": 139,
+    "hz": 46,
+    "mount": 55,
+    "dir": "side"
+   },
+   "tooth": {
+    "amp": 0.019988853424712065,
+    "tone": "slot cogging",
+    "rpm": 132,
+    "hz": 79,
+    "mount": 72,
+    "dir": "side"
+   },
+   "rim": {
+    "amp": 0.03372262192779004,
+    "tone": "cogging",
+    "rpm": 23,
+    "hz": 136,
+    "mount": 158,
+    "dir": "side"
+   },
+   "sound": {
+    "amp": 33.10901033686251,
+    "tone": "6x motor tone",
+    "rpm": 159,
+    "hz": 318,
+    "mount": 456,
+    "dir": "side"
+   },
+   "sound at 50 to 60 RPM": {
+    "amp": 32.929200823832865,
+    "tone": "cogging",
+    "rpm": 55,
+    "hz": 328,
+    "mount": 594,
+    "dir": "side"
+   },
+   "plate z": {
+    "amp": 3.404816556353292,
+    "tone": "cogging",
+    "rpm": 162,
+    "hz": 973,
+    "mount": 893,
+    "dir": "z"
+   },
+   "plate spin": {
+    "amp": 10.734427007999734,
+    "tone": "cogging",
+    "rpm": 166,
+    "hz": 996,
+    "mount": 807,
+    "dir": "spin"
+   },
+   "plate side": {
+    "amp": 2.271146375762375,
+    "tone": "cogging",
+    "rpm": 103,
+    "hz": 621,
+    "mount": 594,
+    "dir": "side"
+   }
+  }
  }
 }

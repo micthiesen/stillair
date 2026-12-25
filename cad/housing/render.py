@@ -27,7 +27,7 @@ COLORS = {  # sRGB hex, roughness, metallic
     "hall": ("D98324", 0.6, 0), "cable": ("D8D5CE", 0.6, 0), "ceiling": ("DEDBD4", 0.9, 0), "damping": ("4A4D52", 0.8, 0),
 }
 KIND = {
-    "panel": "housing", "bowl": "housing", "bracket": "bracket", "latch": "latch", "hall_mount": "hall", "hall_slide": "hall",
+    "panel": "housing", "bowl": "housing", "bracket": "bracket", "leg": "latch", "latch": "latch", "hall_mount": "hall", "hall_slide": "hall",
     "ceiling plate": "steel", "standoffs": "alu", "standoff screws": "steel", "motor carrier": "alu", "spindle": "steel", "catcher and nut": "steel",
     "motor base": "damping", "motor shell": "damping", "controller": "pcb", "cable clips": "steel", "cable": "cable", "tether": None,
     "Hall board": "pcb", "Hall screws": "steel", "hub": "alu", "blade bolts": "steel", "blades": "blade",

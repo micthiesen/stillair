@@ -41,6 +41,7 @@ class Scene:
         self.rot = {k: F.to_manifold(w, 0.05, 0.2) for k, w in F.rotating_parts(P).items()}
         self.rot["blades"] = F.blades(P, 200)
         self.brackets = {k: v for k, v in housing.items() if k.startswith("bracket")}
+        self.legs = {k: v for k, v in housing.items() if k.startswith("leg")}
         self.panels = {k: v for k, v in housing.items() if k.startswith("panel")}
         self.latches = {k: v for k, v in housing.items() if k.startswith("latch")}
 
@@ -51,6 +52,7 @@ def sweep(S: Scene, step=4):
     still = {
         "drum": sum(S.panels.values(), m3.Manifold()),
         "brackets": sum(S.brackets.values(), m3.Manifold()),
+        "legs": sum(S.legs.values(), m3.Manifold()),
         "Hall mount": S.h["hall_mount"] + S.h["hall_slide"],
         **{k: S.static[k] for k in ("spindle", "catcher and nut", "Hall board", "Hall screws", "cable", "cable clips", "tether", "controller", "motor carrier", "standoff screws")},
         "motor base (damped)": S.static["motor base"],
@@ -89,7 +91,8 @@ def still_pairs(S: Scene):
         "cable": 0.5, "cable clips": 0.8, "tether": 3.0, "Hall board": 3.0,
     }
     rows = []
-    for n, part in (("drum", drum), ("brackets", br)):
+    legs = sum(S.legs.values(), m3.Manifold())
+    for n, part in (("drum", drum), ("brackets", br), ("legs", legs)):
         for k, lim in need.items():
             g = gap(part, S.static[k])
             rows.append(dict(a=n, b=k, gap=round(g, 2), need=lim, ok=g >= lim))
@@ -102,10 +105,22 @@ def still_pairs(S: Scene):
     for k in S.panels:
         g = gap(S.panels[k], S.brackets["bracket_" + k[-1]])
         rows.append(dict(a=k, b="its bracket", gap=round(g, 2), need=0.35, ok=g >= 0.35, note="filled by tape"))
+    for k in S.panels:
+        leg = S.legs["leg_" + k[-1]]
+        g = gap(S.panels[k], rigid_leg(P, leg, k[-1]))
+        rows.append(dict(a=k, b="its leg, arm aside", gap=round(g, 2), need=round(P.grip_t - 0.05, 2), ok=g >= P.grip_t - 0.05, note="cloth tape"))
+        ov = overlap(leg, S.brackets["bracket_" + k[-1]])
+        rows.append(dict(a="leg " + k[-1], b="its bracket", gap=0.0, need=0.0, ok=ov < TOUCH, note="screwed contact"))
     ks = sorted(S.panels)
     g = min(gap(S.panels[a], S.panels[b]) for a, b in zip(ks, ks[1:] + ks[:1]))
     rows.append(dict(a="panel", b="next panel", gap=round(g, 2), need=round(P.panel_gap - 0.1, 2), ok=g >= P.panel_gap - 0.1))
     return rows
+
+
+def rigid_leg(P, leg, key):
+    """The leg without the end of its arm, which is meant to bend out of a tooth's way."""
+    end = F.to_manifold(M.turn(M.box(M.LEG["tooth"][0] + 1.0, 106, -6, 6, M.LEG["tip_z"] - 1, 70), PANEL_MID[key]))
+    return leg - end
 
 
 def rotor_pairs(S: Scene):
@@ -135,19 +150,23 @@ def panel_path(S: Scene, key: str):
     for k in ("ceiling plate", "standoffs", "motor carrier", "controller", "Hall board", "tether", "cable", "cable clips"):
         obst += S.static[k]
     obst += S.h["hall_mount"] + S.h["hall_slide"] + S.h["bowl"] + S.rot["hub"] + S.rot["blades"]
+    leg = S.legs[f"leg_{key}"]
+    stiff = rigid_leg(P, leg, key)
+    obst += sum((v for k, v in S.legs.items() if k[-1] != key), m3.Manifold())
     worst = 0.0
     n = 0
     path = [(0, u) for u in np.linspace(0, P.lift, 5)] + [(d, P.lift) for d in (*np.arange(0.5, 16, 0.5), *np.arange(16, 130, 4))]
     for d, u in path:
         x, y = polar(d, a)
-        worst = max(worst, overlap(move(pan, x, y, -u), obst))
+        q = move(pan, x, y, -u)
+        worst = max(worst, overlap(q, obst), overlap(q, leg if u >= P.lift - 0.01 else stiff))
         n += 1
     ceiling = P.ceiling_gap + P.drum_top_z - P.lift
     return dict(name=f"panel {key}: lift {P.lift:.1f}, pull out", steps=n, overlap=round(worst, 3), ok=worst < TOUCH, note=f"{ceiling:.1f} mm left to the ceiling")
 
 
 def panel_retention(S: Scene, key: str):
-    """No magnets: which moves are blocked by solid plastic?"""
+    """Magnets and leg both missing: which moves are blocked by solid plastic?"""
     P = S.P
     pan, br = S.panels[f"panel_{key}"], S.brackets[f"bracket_{key}"]
     a = PANEL_MID[key]
@@ -249,7 +268,7 @@ def hall_range(S: Scene):
     from dataclasses import replace
 
     rotor = S.rot["hub"] + S.rot["blade bolts"] + S.rot["motor shell"] + S.h["bowl"] + sum(S.latches.values(), m3.Manifold())
-    fixed = sum(S.panels.values(), m3.Manifold()) + sum(S.brackets.values(), m3.Manifold())
+    fixed = sum(S.panels.values(), m3.Manifold()) + sum(S.brackets.values(), m3.Manifold()) + sum(S.legs.values(), m3.Manifold())
     rows = []
     for g in (P.hall_gap_min, P.hall_gap, P.hall_gap_max):
         Q = replace(P, hall_gap=g)
@@ -271,7 +290,7 @@ def handmade_bracket(S: Scene):
     heads at r59.5-68 and r85-93.5 would hit it with or without a housing. So only tangential
     boards are tried: connector trailing either way, chip side down or chip side up."""
     moving = S.h["bowl"] + sum(S.latches.values(), m3.Manifold())
-    fixed = sum(S.panels.values(), m3.Manifold()) + sum(S.brackets.values(), m3.Manifold())
+    fixed = sum(S.panels.values(), m3.Manifold()) + sum(S.brackets.values(), m3.Manifold()) + sum(S.legs.values(), m3.Manifold())
     rows = []
     for g in (1.5, 2.5, 4.0):
         near = far = FAR
@@ -301,12 +320,12 @@ def field(z, Br=1.17):
 def magnets(S: Scene):
     P = S.P
     r = min(M.MAGNET_R_POS, M.MAGNET_R_POS + M.MAGNET_BIAS)
-    z = P.shelf_z + P.magnet_skin + P.magnet_t
+    z = P.shelf_z + P.magnet_skin + P.magnet_t * P.magnet_stack
     # nearest drum magnet to the Hall chip, straight line
     hx, hy = polar(M.HALL_U, M.HALL_ANGLE)
     best = 1e9
     for mid in PANEL_MID.values():
-        for y in M.ledge_centres(P):
+        for y in M.ledge_centres(P)[::2]:
             x = math.sqrt(r * r - y * y)
             c, s = math.cos(math.radians(mid)), math.sin(math.radians(mid))
             best = min(best, math.dist((x * c - y * s, x * s + y * c, z), (hx, hy, M.hall_board_z(P))))
@@ -316,14 +335,14 @@ def magnets(S: Scene):
     chip = np.array([hx, hy, -M.hall_board_z(P)])
     for mid in PANEL_MID.values():
         c, s = math.cos(math.radians(mid)), math.sin(math.radians(mid))
-        for y in M.ledge_centres(P):
+        for y in M.ledge_centres(P)[::2]:
             x = math.sqrt(r * r - y * y)
-            for dz in (0, -(P.magnet_gap + P.magnet_t)):
+            for dz, m in ((0, mom * P.magnet_stack), (-(P.magnet_gap + P.magnet_t * P.magnet_stack), mom)):
                 d = (chip - np.array([x * c - y * s, x * s + y * c, -(z + dz)])) / 1000
                 n = np.linalg.norm(d)
-                B += 1e-7 * (3 * d * (mom * d[2]) / n**5 - np.array([0, 0, mom]) / n**3)
+                B += 1e-7 * (3 * d * (m * d[2]) / n**5 - np.array([0, 0, m]) / n**3)
     b = 1000 * float(np.linalg.norm(B))
-    return dict(name="drum magnets to Hall chip", gap=round(best, 1), need=30.0, ok=best >= 30 and b < 0.1, note=f"{b:.3f} mT with all 18 magnets the same way up; the chip switches at 0.5 to 6.8")
+    return dict(name="drum magnets to Hall chip", gap=round(best, 1), need=30.0, ok=best >= 30 and b < 0.1, note=f"{b:.3f} mT with all {6 * (1 + P.magnet_stack)} magnets the same way up; the chip switches at 0.5 to 6.8")
 
 
 def centroid(m):

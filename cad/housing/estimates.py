@@ -58,7 +58,7 @@ def report(P: Params, S):
     F = E * b * P.snap_t**3 * d / (4 * L**3)
     out["snap_strain_pct"] = round(100 * 1.5 * P.snap_t * d / L**2, 2)
     out["snap_hold_N"] = round(3 * F * (1 + 0.3) / (1 - 0.3), 1)
-    out["magnet_pull_per_panel_N"] = round(3 * magnet_pull(P), 1)
+    out["magnet_pull_per_panel_N"] = round(2 * magnet_pull(P), 1)
     out["panel_weight_N"] = round(pan * 9.81e-3, 1)
     out["heat"] = [heat(P, 1.7), heat(P, 5.0)]
     out["heat_no_damping"] = heat(P, 5.0) if P.damping == 0 else None
@@ -66,11 +66,12 @@ def report(P: Params, S):
 
 
 def magnet_pull(P: Params, Br=1.17):
-    """Two coaxial discs across magnet_gap: charged-face model, N."""
+    """One panel disc and the bracket's stack, coaxial across magnet_gap: charged-face model, N."""
     import numpy as np
 
     n, k = 14, 24
     R, L = P.magnet_d / 2000, P.magnet_t / 1000
+    S = L * P.magnet_stack
     r = (np.arange(n) + 0.5) * R / n
     t = np.arange(k) * 2 * np.pi / k
     X, Y = (r[:, None] * np.cos(t)).ravel(), (r[:, None] * np.sin(t)).ravel()
@@ -83,7 +84,7 @@ def magnet_pull(P: Params, Br=1.17):
         return mu * mag**2 / (4 * np.pi) * ((A[:, None] * A) * z / (D2 + z * z) ** 1.5).sum()
 
     z = P.magnet_gap / 1000
-    return float(f(z) + f(z + 2 * L) - 2 * f(z + L))
+    return float(f(z) + f(z + L + S) - f(z + L) - f(z + S))
 
 
 if __name__ == "__main__":

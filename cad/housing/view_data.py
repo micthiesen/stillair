@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11,<3.14"
-# dependencies = ["cadquery>=2.5", "manifold3d>=3", "numpy", "scipy"]
+# dependencies = ["cadquery>=2.5", "manifold3d>=3", "numpy", "scipy", "scikit-fem>=9"]
 # ///
 """Assembled meshes for pictures: `view_data.py OUT.npz [--section] [--web DIR] [--set k=v]`.
 
@@ -25,7 +25,7 @@ from params import parse_sets, validate  # noqa: E402
 WEB = {  # page part -> meshes joined into it
     "ceiling plate": ["ceiling plate"], "standoffs": ["standoffs", "standoff screws"], "motor carrier": ["motor carrier"],
     "motor": ["motor base", "motor shell"], "controller": ["controller"], "Hall board": ["Hall board"], "Hall mount": ["hall_mount", "hall_slide", "Hall screws"],
-    "spindle": ["spindle", "catcher and nut"], "hub": ["hub", "blade bolts"], "blades": ["blades"], "brackets": ["bracket_A", "bracket_B", "bracket_C"],
+    "spindle": ["spindle", "catcher and nut"], "hub": ["hub", "blade bolts"], "blades": ["blades"], "brackets": ["bracket_A", "bracket_B", "bracket_C"], "legs": ["leg_A", "leg_B", "leg_C"],
     "panel_A": ["panel_A"], "panel_B": ["panel_B"], "panel_C": ["panel_C"], "bowl": ["bowl"], "latches": ["latch_0", "latch_1", "latch_2"],
 }
 

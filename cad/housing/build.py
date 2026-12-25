@@ -1,6 +1,6 @@
 # /// script
 # requires-python = ">=3.11,<3.14"
-# dependencies = ["cadquery>=2.5", "manifold3d>=3", "numpy", "scipy"]
+# dependencies = ["cadquery>=2.5", "manifold3d>=3", "numpy", "scipy", "scikit-fem>=9"]
 # ///
 """Build and check the ENC-100 housing. From the repo root:
 
@@ -15,14 +15,17 @@ Exits non-zero when anything fails.
 import argparse
 import hashlib
 import json
+import os
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import asdict, fields
+from dataclasses import asdict, fields, replace
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+for v in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "VECLIB_MAXIMUM_THREADS"):
+    os.environ.setdefault(v, "1")  # the workers are the parallelism
 
 import cadquery as cq  # noqa: E402
 import manifold3d as m3  # noqa: E402
@@ -31,19 +34,22 @@ import numpy as np  # noqa: E402
 import checks as C  # noqa: E402
 import fan as F  # noqa: E402
 import model as M  # noqa: E402
+import vibration as V  # noqa: E402
 from params import ParamError, Params, parse_sets, validate  # noqa: E402
 
 CACHE = HERE / ".cache"
 OUT = HERE / "out"
 WORKERS = 4
-NAMES = ["bowl", "panel_A", "panel_B", "panel_C", "bracket_A", "bracket_B", "bracket_C", "latch_0", "latch_1", "latch_2", "hall_mount", "hall_slide"]
-PRINTED = ["panel_A", "panel_B", "bowl", "bracket_A", "bracket_B", "bracket_C", "latch_0", "hall_mount", "hall_slide"]
-QTY = {"panel_B": 2, "latch_0": 3}
-SOLID_NAMES = {"panel_A": "panel_cable", "panel_B": "panel", "latch_0": "latch"}
+NAMES = ["bowl", "panel_A", "panel_B", "panel_C", "bracket_A", "bracket_B", "bracket_C", "leg_A", "leg_B", "leg_C", "latch_0", "latch_1", "latch_2", "hall_mount", "hall_slide"]
+PRINTED = ["panel_A", "panel_B", "bowl", "bracket_A", "bracket_B", "bracket_C", "leg_B", "latch_0", "hall_mount", "hall_slide"]
+QTY = {"panel_B": 2, "latch_0": 3, "leg_B": 3}
+SOLID_NAMES = {"panel_A": "panel_cable", "panel_B": "panel", "latch_0": "latch", "leg_B": "leg"}
 
 
 # Read once, so editing a file during a run cannot mix old geometry into the new cache.
 SOURCE = b"".join((HERE / f).read_bytes() for f in ("params.py", "model.py", "fan.py"))
+SHAKE_SOURCE = SOURCE + (HERE / "vibration.py").read_bytes()
+NOT_SHAKEN = ("damping", "hall_", "motor_split", "controller", "bowl_", "latch_", "snap_", "blade_clear", "ceiling_gap", "shrink")
 
 
 def key(P):
@@ -78,6 +84,18 @@ def build_one(args):
     return name, str(f)
 
 
+def vibration(P, run=map):
+    """Panel shaking results, cached; motor damping, Hall and bowl settings do not enter them."""
+    keep = {k: v for k, v in asdict(P).items() if not k.startswith(NOT_SHAKEN)}
+    f = CACHE / f"shake_{hashlib.sha1(SHAKE_SOURCE + json.dumps(keep, sort_keys=True).encode()).hexdigest()[:12]}.json"
+    if not f.exists():
+        CACHE.mkdir(exist_ok=True)
+        tmp = f.with_suffix(f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps(V.analyse(P, run)))
+        tmp.rename(f)
+    return json.loads(f.read_text())
+
+
 def step_mesh(name):
     """Tessellate a released STEP once."""
     f = CACHE / f"{name}.npz"
@@ -93,6 +111,7 @@ def load(path):
     return cq.Workplane(obj=cq.Shape.importBrep(path))
 
 
+LOOKS = ("fluted", "plain", "taper")
 JOBS = [
     ("sweep", None), ("still_pairs", None), ("rotor_pairs", None), ("panel_path", "A"), ("panel_path", "B"), ("panel_path", "C"),
     ("panel_retention", "A"), ("panel_retention", "B"), ("panel_retention", "C"), ("panel_tilt", None), ("bowl_path", None),
@@ -109,6 +128,8 @@ def evaluate(P, ex=None, jobs=JOBS):
     for what, arg in jobs:
         r = getattr(C, what)(S, *([arg] if arg is not None else []))
         res.setdefault(what, []).extend(r if isinstance(r, list) else [r])
+    if jobs is JOBS:
+        res["will it rattle (worst case, factor over the shaking)"] = V.check(P, vibration(P, run))
     return files, res, S
 
 
@@ -158,17 +179,18 @@ def export(P, files):
         rows.append(r)
         shape = pose.val().scale(k) if k != 1 else pose.val()
         shape.exportStl(str(OUT / f"{name}.stl"), 0.02, 0.1)
-    fit = fit_slice(P, files)
-    cq.exporters.export(fit, str(OUT / "ENC-100_fit_test_panel_slice.stl"), tolerance=0.02, angularTolerance=0.1)
-    r = C.printability("ENC-100_fit_test_panel_slice", F.to_manifold(fit, 0.02, 0.1))
-    r.update(qty=1, grams_solid=round(fit.val().Volume() / 1000 * P.density))
-    rows.append(r)
+    # Two cheap pieces of a panel: its top 30 mm with every hook, and a strip that reaches the leg.
+    for n, cut in (("panel_slice", M.box(0, 200, -150, 150, 0, 32)), ("leg_strip", M.box(0, 200, -16, 16, 0, 80))):
+        fit = fit_piece(files, cut)
+        cq.exporters.export(fit, str(OUT / f"ENC-100_fit_test_{n}.stl"), tolerance=0.02, angularTolerance=0.1)
+        r = C.printability(f"ENC-100_fit_test_{n}", F.to_manifold(fit, 0.02, 0.1))
+        r.update(qty=1, grams_solid=round(fit.val().Volume() / 1000 * P.density))
+        rows.append(r)
     return rows
 
 
-def fit_slice(P, files):
-    """Top 30 mm of a panel: all three hooks, magnets and the rim, for a cheap first print."""
-    w = M.turn(load(files["panel_B"]), -90).intersect(M.box(0, 200, -150, 150, 0, 32))
+def fit_piece(files, cut):
+    w = M.turn(load(files["panel_B"]), -90).intersect(cut)
     b = w.val().BoundingBox()
     return cq.Workplane(obj=w.solids().vals()[0]).translate((-100, 0, -b.zmin))
 
@@ -202,7 +224,10 @@ def bad_values(ex):
     _, res, _ = evaluate(P, ex, [("still_pairs", None)])
     hit = [r for r in res["still_pairs"] if not r["ok"]]
     print(("caught  " if hit else "MISSED  ") + "a bigger controller, by geometry: " + ", ".join(f"{r['a']} to {r['b']} {r['gap']} (need {r['need']})" for r in hit))
-    return missed + (not hit)
+    P = parse_sets(["arm_push=0.8"])
+    weak = [r for r in V.check(P, vibration(P, ex.map)) if not r["ok"]]
+    print(("caught  " if weak else "MISSED  ") + "a spring arm that barely pushes, by the joint table: " + ", ".join(f"{r['name']} x{r['factor']}" for r in weak))
+    return missed + (not hit) + (not weak)
 
 
 def main():
@@ -228,12 +253,14 @@ def main():
         if a.matrix:
             fails = 0
             todo = []
-            for look in ("fluted", "plain", "taper"):
+            for look in LOOKS:
                 for n, t in ((0, 2.0), (1, 2.0), (2, 2.0), (2, 2.5), (2, 2.75)):
                     if t > 2 and look != P.look:
                         continue  # thickness and look do not interact
                     todo.append(validate(parse_sets([f"look={look}", f"damping_layers={n}", f"damping_layer_t={t}"], P)))
             list(ex.map(step_mesh, F.STEPS))
+            for look in LOOKS:
+                vibration(replace(P, look=look), ex.map)
             for Q, bad, small in ex.map(combo, todo):
                 fails += len(bad)
                 print(f"{Q.look:<8}{Q.damping_layers} x {Q.damping_layer_t} mm: {'ok' if not bad else 'FAIL ' + str(bad)}  tightest still-to-turning gap {small:.2f} mm", flush=True)
@@ -248,6 +275,10 @@ def main():
         import estimates
 
         est = estimates.report(P, S)
+        shaken = vibration(P)
+        est["panel_modes_Hz"] = shaken["modes"]
+        est["what_shakes_it_Hz_at_50_100_170_RPM"] = {t["name"]: t["hz"] for t in V.tones()}
+        est["worst_joint_shaking"] = shaken["shake"][V.WORST]
         print("\nestimates (calculated, not measured)")
         for k, v in est.items():
             print(f"  {k}: {v}")

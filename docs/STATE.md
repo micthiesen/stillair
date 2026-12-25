@@ -6,8 +6,8 @@ Last updated: **2026-12-24** (housing designed in CAD, America/Vancouver).
 
 - **Housing (ENC-100) is designed in CAD, not printed.** Three fluted drum panels on ceiling
   brackets, a one-piece turning bowl, and an optional adjustable Hall mount. All automated
-  clearance and removal checks pass; heat, noise and forces are calculated only. Michael has
-  not reviewed the look yet. See [housing.md](housing.md) and
+  clearance, removal and rattle checks pass; heat, noise and forces are calculated only. Michael
+  likes the look and mechanism. See [housing.md](housing.md) and
   [cad/housing](../cad/housing/README.md).
 - **Final tuning remains, then the aesthetic housing.** Michael's September 30 owner status
   supersedes interim installation as the primary pending step. Housing includes the integrated
@@ -59,7 +59,7 @@ sound dampening cover, is Michael's remaining-work sequence as of September 30. 
 and historical evidence remain; no new test or commissioning result was recorded here.
 Keep UniFi multicast enhancement enabled.
 
-For the housing: the fit test (bracket B and the 30 mm panel slice) is ready but **on hold until
+For the housing: the fit test (bracket B, a leg and two panel offcuts) is ready but **on hold until
 Michael asks**; do not slice or print it. The five measurements under "Assumed until measured" in
 [housing.md](housing.md) are still open, and the optional Hall mount's 6 mm gap is unproven. Final
 print: latches in PC FR, the rest in V-0 PETG.

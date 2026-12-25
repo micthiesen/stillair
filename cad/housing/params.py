@@ -34,7 +34,7 @@ class Params:
     hall_gap_max: float = p(9.7, "mm", 7.0, 10.0, "design", "Slot top end; the field is still ample here")
     seam_gap: float = p(4.0, "mm", 2.5, 6.0, "ASSUMED", "Open gap between the still drum and the turning bowl")
     seam_radial: float = p(3.0, "mm", 2.0, 4.0, "ASSUMED", "Side gap between the bowl's hidden lip and the drum")
-    ceiling_gap: float = p(2.5, "mm", 1.5, 8.0, "ASSUMED", "Top of MP-100 to the real ceiling")
+    ceiling_gap: float = p(2.5, "mm", 1.6, 8.0, "ASSUMED", "Top of MP-100 to the real ceiling")
     magnet_d: float = p(6.35, "mm", 4.0, 6.5, "ASSUMED", "Magnet diameter")
     magnet_t: float = p(3.18, "mm", 1.5, 3.3, "ASSUMED", "Magnet thickness")
     vents: bool = p(False, "", None, None, "design", "Cut hidden slots high in the drum")
@@ -49,16 +49,19 @@ class Params:
     blade_axial: float = p(8.0, "mm", 6.0, 12.0, "doc", "Drum edge to the blade tops (housing.md >= 8)")
     cuff_h: float = p(4.0, "mm", 0.0, 12.0, "design", "Smooth band at the foot of the reeds, meets the bowl")
     flute_fade: float = p(15.0, "mm", 0.0, 40.0, "design", "Height over which the reeds rise out of that band")
-    panel_gap: float = p(0.4, "mm", 0.3, 1.5, "design", "Gap between neighbouring panels")
+    panel_gap: float = p(1.1, "mm", 0.6, 1.5, "design", "Open gap between neighbouring panels; they must never touch")
     rib_h: float = p(6.0, "mm", 0.0, 6.5, "design", "Stiffening rib inside the drum near the seam")
 
     # ---- hooks: drum panel on ceiling bracket ----
     lip_h: float = p(2.0, "mm", 1.5, 2.5, "design", "Raised lip a panel must be lifted over")
-    lift_spare: float = p(0.4, "mm", 0.2, 1.0, "design", "Lift beyond the lip needed for free removal")
-    pad_t: float = p(0.8, "mm", 0.3, 1.5, "design", "Felt or silicone tape at every drum contact")
+    lift_spare: float = p(0.8, "mm", 0.7, 1.0, "design", "Lift beyond the lip needed for free removal")
+    pad_t: float = p(0.8, "mm", 0.3, 1.5, "design", "Silicone rubber tape on the two outer shelves; not foam, not felt")
+    grip_t: float = p(0.3, "mm", 0.1, 0.5, "design", "Thin cloth tape between leg and tooth; thin so ageing cannot loosen it")
+    arm_push: float = p(1.3, "mm", 0.8, 1.4, "design", "How far a seated panel bends its leg's spring arm")
     shelf_z: float = p(16.0, "mm", 15.0, 18.0, "design", "Top of the bracket shelf")
     ledge_angle: float = p(29.0, "deg", 27.0, 30.0, "design", "Outer hooks, either side of the panel middle")
-    magnet_skin: float = p(0.8, "mm", 0.6, 1.2, "design", "Plastic between each magnet and the joint")
+    magnet_stack: int = p(2, "", 1, 2, "design", "Magnets stacked in each bracket shelf (always one in the panel)")
+    magnet_skin: float = p(0.6, "mm", 0.6, 1.2, "design", "Plastic between each magnet and the joint")
     magnet_fit: float = p(0.25, "mm", 0.1, 0.4, "design", "Clearance in the magnet slots")
 
     # ---- screws into MP-100 ----
@@ -134,6 +137,7 @@ class Params:
 
 # ---- fixed fan geometry, from the released STEPs and docs ----
 PLATE_R, PLATE_T = 105.0, 6.0
+SHELF_T = 8.2
 HUB_TOP_Z, HUB_BOT_Z, HUB_R = 110.2, 118.2, 100.0
 BOLT_HEAD_Z = 105.2
 BLADE_TOP_Z = 118.2
@@ -198,8 +202,10 @@ def validate(P: Params):
     need(P.bowl_pad_free - P.bowl_pad >= 0.8, "bowl pads have no preload; the latches could rattle")
     need(P.bowl_pad - P.latch_lock >= 0.8, "bowl pads would crush flat before a latch can be freed")
     need(P.damping <= MAX_DAMPING, f"{P.damping_layers} x {P.damping_layer_t} = {P.damping:.1f} mm of damping; the most that fits is {MAX_DAMPING}")
-    skin = 5.2 - P.magnet_skin - P.magnet_t - 0.2
+    skin = min(SHELF_T - P.magnet_stack * P.magnet_t, 6.2 - P.magnet_t) - P.magnet_skin - 0.2
     need(skin >= 0.8, f"only {skin:.1f} mm of shelf left behind the magnet; needs 0.8")
+    need(P.lift_spare + P.lip_h >= 2.7, "a lifted panel would not clear its leg's arm")
+    need(P.arm_push - P.grip_t >= 0.8, "the spring arm would go slack once the cloth tape wears")
     need(P.drum_lining_t <= P.drum_ri - PLATE_R, "drum lining would touch MP-100 as a panel goes on")
     if bad:
         raise ParamError("\n".join("  - " + b for b in bad))

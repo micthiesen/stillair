@@ -6,7 +6,7 @@ import cadquery as cq
 
 from params import (
     BLADE_TOP_Z, CABLE_ANGLE, CARRIER_Z1, HALL_ELEMENT_T, HUB_BOT_Z, HUB_TOP_Z, PANEL_MID,
-    PLATE_T, TAPS, Params, polar,
+    PLATE_T, SHELF_T, TAPS, Params, polar,
 )
 
 ARMS = (0.0, 120.0, 240.0)
@@ -17,14 +17,32 @@ LATCH_Y = -(25.0 + 0.7 + PIN_R)  # beside an arm, arm-local
 TONGUE_TIP_Y = -21.0
 HEAD_R = 9.9
 SNAP_W = 9.0
-SHELF_T = 5.2
+BOWL_PAD = (40.0, 50.0, 7.0)  # foam under each hub arm: r from, r to, half width
+SPINE_TOP = PLATE_T + 0.4  # deep for stiffness, but clear of the plate so it cannot buzz on it
+CABLE_WINDOW = (3.5, 26.5)  # bracket A only: P-clips and cable pass over the spine here
 LIP_RISE = 3.0  # how far the bowl's hidden lip stands up inside the drum
 SHELF_HALF_W = 7.5
 LIP_HALF_W = 4.9
+FOOT_R = 102.0
+BLOCK_Y = (12.0, 36.0)  # bracket runs full depth between the hooks
 HAUNCH = 3.4  # 45 degree corners that shorten the bridge under each hook
 SPINE = (90.2, 93.9)
 TOOTH = (94.4, 103.3)
 LIP = (103.8, 106.0)
+PAD_R = (97.2, 102.2)  # tape on the outer shelves: a narrow strip, so a panel can tilt on it without lifting an edge
+# Leg: hangs from the middle shelf and pinches a tooth low on the panel between a rigid post
+# and a spring arm. Both press at the same height, so worn tape is not levered into slack.
+LEG_B = 8.4  # width; the leg is one flat profile, printed lying down so the arm bends in-plane
+LEG_SIDE = 0.8  # air between the leg and the webs either side of the tooth
+LEG = dict(post_r=90.7, low_r=97.2, block_r=105.0, tooth=(95.8, 98.8), arm=(99.8, 104.4), deep_z=44.0,
+           roof=(51.0, 55.0), tooth_z=62.0, peak_z=60.95, nose_z=60.5, tip_z=59.5, barb=40.0, u_z=84.0, end_z=89.0)
+LEG_SCREW_R = 97.6
+# The arm's nose is a ridge in a V groove (45 degree sides), so it also pulls the panel to the
+# middle: without that, friction would leave a panel wherever it was hung, against its neighbour.
+VEE = (2.4, 3.9)  # half widths of the ridge's flat and of the groove's mouth
+VEE_AIR = 0.3  # the flat stays clear, so only the sloping sides touch
+LEG_LEAD = 1.3  # how far the arm's tip leans out to catch the tooth
+LEG_KEY = (102.4, 105.0)
 MAGNET_R_POS = 98.4
 MAGNET_BIAS = 0.7  # panel magnets sit this much farther out, so the pull seats the panel inward
 
@@ -88,11 +106,11 @@ def arc_strip(r0, r1, y0, y1, Z0, Z1):
     return ring(r0, r1, Z0, Z1).intersect(box(0, 200, y0, y1, Z0 - 1, Z1 + 1))
 
 
-def magnet_slot(P, x, y, Z0, side):
+def magnet_slot(P, x, y, Z0, side, stack=1):
     """Side-loaded magnet slot. The pull is vertical, so solid plastic holds the magnet
     against it; two bumps stop it sliding back out of the slot."""
     r = (P.magnet_d + P.magnet_fit) / 2
-    h = P.magnet_t + 0.2
+    h = stack * P.magnet_t + 0.2
     s = cyl(x, y, r, Z0, Z0 + h)
     y2 = y + side * 30
     s = s.union(box(x - r, x + r, min(y, y2), max(y, y2), Z0, Z0 + h))
@@ -107,11 +125,17 @@ def bracket(P: Params, key: str):
     mid = PANEL_MID[key]
     z0, z1 = P.shelf_z, P.shelf_z + SHELF_T
     a_end = 48.5
-    b = sector(SPINE[0], SPINE[1], -36.5, a_end, z0 - 1.5, z1)
+    b = sector(SPINE[0], SPINE[1], -36.5, a_end, SPINE_TOP, z1)
+    # Solid between the hooks: this is what stops the bracket twisting and the panel nodding.
+    y1, y2 = BLOCK_Y
+    for lim in ((-y2, -y1), (y1, y2)):
+        b = b.union(arc_strip(SPINE[0] + 1.5, FOOT_R - 0.4, *lim, SPINE_TOP, z1))
+    if key == "A":
+        b = b.cut(sector(SPINE[0] - 2, FOOT_R + 2, *CABLE_WINDOW, 0, z0 - 1.5))
     for tx, ty in TAPS[key]:
         a = math.degrees(math.atan2(ty, tx)) - mid
         a = (a + 180) % 360 - 180
-        b = b.union(sector(SPINE[0], 102.0, a - 3.6, a + 3.6, PLATE_T, z1))
+        b = b.union(sector(SPINE[0], FOOT_R, a - 3.6, a + 3.6, PLATE_T, z1))
     slots = []
     for y in ledge_centres(P):
         lim = (y - SHELF_HALF_W, y + SHELF_HALF_W)
@@ -122,8 +146,13 @@ def bracket(P: Params, key: str):
         for sg in (-1, 1):
             tri = [(y + sg * flat, -z0), (y + sg * (flat + 8), -z0), (y + sg * (flat + 8), -z0 - 8)]
             b = b.cut(cq.Workplane("YZ").polyline(tri).close().extrude(60).translate((66, 0, 0)).intersect(arc_strip(SPINE[1], 120, y - 9, y + 9, 0, 40)))
+        if y == 0:
+            continue
         x = math.sqrt(MAGNET_R_POS**2 - y**2)
-        slots.append(magnet_slot(P, x, y, z0 + P.magnet_skin, -1 if y > 1 else 1))
+        slots.append(magnet_slot(P, x, y, z0 + P.magnet_skin, -1 if y > 1 else 1, P.magnet_stack))
+    # leg: screw head sunk under the middle tooth, and a key so one screw cannot let it turn
+    b = b.cut(cyl(LEG_SCREW_R, 0, 1.7, z0 - 1, z1 + 1)).cut(cyl(LEG_SCREW_R, 0, 3.1, z0 - 1, z0 + 3.4))
+    b = b.cut(box(LEG_KEY[0] - 0.15, LEG_KEY[1] + 0.15, -LEG_B / 2 - 0.15, LEG_B / 2 + 0.15, z1 - 2.2, z1 + 1))
     b = turn(b, mid)
     for s in slots:
         b = b.cut(turn(s, mid))
@@ -133,6 +162,47 @@ def bracket(P: Params, key: str):
     for i in range("ABC".index(key) + 1):
         b = b.cut(turn(cyl(LIP[1] - 2.2, -6 + 3.0 * i, 0.8, z1 - 0.6, z1 + 1), mid))
     return b
+
+
+def leg_profile(P: Params):
+    """(r, Z) outline of the leg with its arm at rest."""
+    L = LEG
+    z1 = P.shelf_z + SHELF_T
+    s = P.arm_push
+    foot = L["tooth"][0] - P.grip_t
+    nose = L["tooth"][1] - (L["peak_z"] - L["nose_z"]) * math.tan(math.radians(L["barb"])) - s
+    a0, a1 = L["arm"]
+    mid, half = (L["low_r"] + a0) / 2, (a0 - L["low_r"]) / 2  # round root, so the plastic is not strained at a corner
+    return [
+        (L["post_r"], z1), (L["block_r"], z1), (L["block_r"], L["deep_z"] - 4), (L["block_r"] - 4, L["deep_z"]),
+        (foot + 2, L["deep_z"]), (foot, L["deep_z"] + 2), (foot, 66.0), (L["low_r"], 69.5),
+        *[(mid - half * math.cos(t), L["u_z"] - half + half * math.sin(t)) for t in [math.pi * i / 12 for i in range(13)]],
+        (a0 - s * 0.35, 66.0), (a0 - s, 64.6), (nose, L["nose_z"] + 0.2), (nose, L["nose_z"]), (nose + LEG_LEAD, L["tip_z"]), (a1 - s - 0.4, L["tip_z"]),
+        (a1, L["u_z"] - 3), (a1, L["end_z"] - 2), (a1 - 2, L["end_z"]), (foot, L["end_z"]), (93.3, L["end_z"] - 1.6), (93.3, 67.6), (L["post_r"], 63.5),
+    ]
+
+
+def slanted(prof, y0, y1, dr):
+    """An (r, Z) outline swept from y0 to y1 while it moves out by dr."""
+    w = cq.Workplane("XZ", origin=(0, y0, 0)).polyline([(r, -z) for r, z in prof]).close().wire().val()
+    return cq.Workplane(obj=cq.Solid.extrudeLinear(w, [], cq.Vector(dr, y1 - y0, 0)))
+
+
+def leg(P: Params):
+    """Spring leg, on +x. Screwed under a bracket's middle shelf once, before the bracket goes up."""
+    z1 = P.shelf_z + SHELF_T
+    w = cq.Workplane("XZ").polyline([(r, -z) for r, z in leg_profile(P)]).close().extrude(LEG_B / 2, both=True)
+    w = w.union(box(LEG_KEY[0], LEG_KEY[1], -LEG_B / 2, LEG_B / 2, z1 - 2.0, z1 + 0.5))
+    pts = leg_profile(P)
+    i = next(k for k, q in enumerate(pts) if q[1] == 64.6)
+    face = [pts[i - 1], *pts[i:i + 4], (pts[i + 3][0], LEG["tip_z"] - 0.5)]
+    half, out = 0.9, LEG_B / 2 + 0.3 - VEE[0]
+    for d0, d1 in ((0.0, half), (half, out)):  # two steps, so the cutter never reaches back into the post
+        side = [(95.7, 66.0), *[(r + d0, z) for r, z in face], (95.7, LEG["tip_z"] - 0.5)]
+        for sg in (-1, 1):
+            w = w.cut(slanted(side, sg * (VEE[0] + d0), sg * (VEE[0] + d1), d1 - d0))
+    w = w.cut(cyl(LEG_SCREW_R, 0, 1.7, z1 - 1, z1 + 9))
+    return w.cut(box(LEG_SCREW_R - 2.85, LEG_SCREW_R + 2.85, -LEG_B, LEG_B, z1 + 2.2, z1 + 6.4))  # M3 lock nut, from the side
 
 
 # ---------- drum ----------
@@ -194,11 +264,39 @@ def panel_outer_r(P, Z):
     return panel_inner_r(P, Z) + P.wall + 0.4
 
 
+def leg_hook(P):
+    """Lower tooth, pulled inward by the leg's arm. Same print trick as the shelf hooks: a
+    10 mm bridge between two webs that grow out of the wall at 45 degrees."""
+    L = LEG
+    t0, t1 = L["tooth"]
+    g = LEG_B / 2 + LEG_SIDE
+    full = g + 2.4
+    out = max(panel_inner_r(P, z) for z in (50, 78)) + 1.0
+    zt = L["tooth_z"]
+    h = box(t0, out, -full, full, *L["roof"]).union(box(t0, t1 + VEE[1] - VEE[0], -full, full, L["roof"][0], zt))
+    # Barb: a sloping lead-in below its peak, and a slope above that the arm slides up,
+    # so the arm pulls the panel down onto its shelves as well as inward.
+    pk = L["peak_z"]
+    top = pk - 3.0
+    far = t1 + 8
+    barb = [(t1 - 1.2, zt + 0.01), (far, zt + 0.01), (far, top), (t1 - (pk - top) * math.tan(math.radians(L["barb"])), top), (t1, pk)]
+    shift = lambda d: [(r + d if r < far else r, z) for r, z in barb]  # noqa: E731
+    y0, y1 = VEE
+    h = h.cut(slanted(shift(-VEE_AIR), -(y0 - VEE_AIR), y0 - VEE_AIR, 0))
+    for sg in (-1, 1):
+        h = h.cut(slanted(shift(-VEE_AIR), sg * (y0 - VEE_AIR), sg * y1, y1 - y0 + VEE_AIR))
+        h = h.cut(slanted(shift(y1 - y0), sg * y1, sg * (g + 0.01), 0))
+    prof = [(t0, L["roof"][0]), (out, L["roof"][0]), (out, zt + out - t0), (t0, zt)]
+    for y0 in (-full, g):
+        h = h.union(cq.Workplane("XZ").polyline([(r, -z) for r, z in prof]).close().extrude(-2.4).translate((0, y0, 0)))
+    return h
+
+
 def panel(P: Params, key: str):
     """Drum panel. All three are the same print except that A has the cable notch."""
     d = drum_wall(P)
     # hooks may not grow through the outer skin, whatever its slope
-    core = revolve([(0, P.drum_top_z)] + [(panel_outer_r(P, z) - 0.7, z) for z in [P.drum_top_z + k * 4 for k in range(16)]] + [(0, P.drum_top_z + 60)])
+    core = revolve([(0, P.drum_top_z)] + [(panel_outer_r(P, z) - 0.7, z) for z in [P.drum_top_z + k * 4 for k in range(24)]] + [(0, P.drum_top_z + 92)])
     ri = panel_inner_r(P, P.shelf_z)
     reach = ri + 0.8
     tooth_z = P.shelf_z - P.pad_t
@@ -227,8 +325,11 @@ def panel(P: Params, key: str):
             hook = hook.union(web)
         hook = hook.intersect(cyl(0, 0, reach + 0.6, 0, 90))
         d = d.union(hook.intersect(core))
+        if y == 0:
+            continue
         x = math.sqrt((MAGNET_R_POS + MAGNET_BIAS) ** 2 - y**2)
         slots.append(magnet_slot(P, x, y, tooth_z - P.magnet_skin - P.magnet_t - 0.2, -1 if y > 1 else 1))
+    d = d.union(leg_hook(P).intersect(core))
     if P.rib_h > 0:
         zb = P.drum_bottom_z - 6.0
         r1 = panel_inner_r(P, zb)
@@ -305,7 +406,7 @@ def bowl(P: Params, blade_cutter):
     # centring posts against the machined hub waist, pads under each arm
     for a in ARMS:
         post = sector(37.2 + 0.25, 41.5, 60 - 9, 60 + 9, HUB_TOP_Z + 2.0, zf + 0.5)
-        pad = box(44, 50, -7, 7, HUB_BOT_Z + P.bowl_pad, zf + 0.5)
+        pad = box(BOWL_PAD[0], BOWL_PAD[1], -BOWL_PAD[2], BOWL_PAD[2], HUB_BOT_Z + P.bowl_pad, zf + 0.5)
         body = body.union(turn(post, a)).union(turn(pad, a))
         body = body.union(turn(snap_finger(P, zf), a).intersect(inside))
         # latch boss
@@ -472,6 +573,8 @@ def part(P: Params, name: str):
         return hall_mount(P)
     if name == "hall_slide":
         return hall_slide(P)
+    if kind == "leg":
+        return turn(leg(P), PANEL_MID[key])
     return {"bracket": bracket, "panel": panel}[kind](P, key)
 
 
@@ -481,6 +584,8 @@ def print_pose(P: Params, name: str, w):
         w = turn(w, -PANEL_MID[name[-1]])  # shelf underside down: already z-lowest
     elif name.startswith("panel"):
         w = turn(w, -PANEL_MID[name[-1]])  # seam edge down
+    elif name.startswith("leg"):
+        w = turn(w, -PANEL_MID[name[-1]]).rotate((0, 0, 0), (1, 0, 0), 90)  # flat on its side
     elif name.startswith("latch"):
         w = w.rotate((0, 0, 0), (1, 0, 0), 180)  # tongue down, cone up
     elif name == "hall_mount":
